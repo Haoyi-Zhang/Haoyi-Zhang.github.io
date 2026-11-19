@@ -27,7 +27,7 @@ module.exports = {
     ['racecert', 'Demo: RaceCert: Exact Certificates for Two-Path Races', ['Huaijin Ran','Haoyi Zhang'], 'ACM MobiCom 2026 · pp. 1843–1845', '10.1145/3795866.3848465', 'demo'],
   ],
   accepted: [
-    ['eacl-code-before-curriculum', 'Code Before Curriculum: Structural and Effective Boundaries for Support-MDL Grammar Learning', ['Haoyi Zhang','Huaijin Ran'], 'EACL 2027 Findings', null, 'findings', 'accepted'],
+    ['eacl-code-before-curriculum', 'Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory', ['Haoyi Zhang','Huaijin Ran'], 'EACL 2027 Findings', null, 'findings', 'accepted'],
   ],
   preprints: [
     ['gdpr-bench', 'GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android', ['Huaijin Ran','Haoyi Zhang','Xunzhu Tang'], 'arXiv:2511.00619 · 2025', 'https://arxiv.org/abs/2511.00619', 'preprint', 'revision'],
