@@ -25,8 +25,8 @@
   <a class="skip-link" href="#content">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""></a>
-      <nav aria-label="主导航"><a href="#research">近期录用</a><a href="#publications">论文目录</a><a href="#experience">合作</a><a href="#education">教育</a><a href="#activities">服务</a><a href="#contact">联系</a></nav>
+      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""><span class="brand-name">Haoyi Zhang<small>研究者主页</small></span></a>
+      <nav aria-label="主导航"><a href="#about">关于我</a><a href="#news">消息</a><a href="#research">研究</a><a href="#publications">论文</a><a href="#education">教育</a><a href="#contact">联系</a></nav>
       <a class="lang" href="index.html" hreflang="en" lang="en"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></svg>English</a>
     </div>
   </header>
@@ -43,11 +43,33 @@
           <a href="https://github.com/Haoyi-Zhang"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-3q0-2-1-2.6c4-.6 7-2 7-7 0-1.6-.7-3-2-4q.6-2-.1-3.4-2 .1-4 1.6a13 13 0 0 0-6 0Q7 2 5 2q-.6 1.5 0 3.4-2 1.7-2 4c0 5 3 6.4 7 7Q9 17 9 19"/></svg>GitHub</a>
           <a href="https://orcid.org/0009-0009-3693-786X">ORCID <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
+        <div class="hero-facts" aria-label="学术概览">
+          <div><strong>4</strong><span>第一作者录用论文</span></div>
+          <div><strong>10</strong><span>已发表作品</span></div>
+          <div><strong>3</strong><span>公开稿件</span></div>
+        </div>
       </div>
-      <img class="plate" src="paths.svg" width="640" height="375" alt="">
+      <aside class="profile-card">
+        <p class="profile-label">研究概览</p>
+        <ul>
+          <li>软件工程与可靠性</li>
+          <li>程序分析与软件安全</li>
+          <li>鲁棒算法与可验证证明</li>
+          <li>代码智能与评测</li>
+        </ul>
+        <div class="profile-rule"></div>
+        <p class="profile-label">教育经历</p>
+        <p class="profile-value">利物浦大学一等荣誉工学学士</p>
+        <p class="profile-muted">西交利物浦大学完成课程</p>
+      </aside>
+    </section>
+    <section class="wrap news" id="news" aria-labelledby="news-heading">
+      <div class="section-kicker"><h2 id="news-heading">最新消息</h2><span>按时间倒序</span></div>
+      <ol class="news-list"><li><time>2026</time><p>四篇第一作者论文获 ICSE 2027 SEIP、AAAI 2027 Main Technical Track 和 EACL 2027 Findings 录用。</p></li><li><time>2026</time><p>完成数据科学与大数据技术工学学士课程，获一等荣誉学位。</p></li><li><time>2025</time><p>在 RANLP 2025 报告自动化合规检测研究。</p></li><li><time>2024</time><p>合作论文 EGGesture 发表于 ACM Multimedia 2024。</p></li></ol>
     </section>
     <section class="wrap highlights" id="research">
-      <div class="heading"><h2>2027 年录用论文</h2><span>四篇第一作者论文</span></div>
+      <div class="heading"><h2>研究</h2><span>四个正在推进的问题</span></div>
+      <p class="research-lead">我的研究围绕一个共同目标展开：让软件系统、算法结论和代码智能的结果更容易被检查、复现和信任。下面四项工作分别从运行时观测、概率推断、鲁棒优化和语言学习切入。</p>
       <div class="index">
         <a href="#work-spanlife">
           <span>ICSE · SEIP<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
@@ -68,7 +90,7 @@
       </div>
     </section>
     <section class="wrap section" id="publications">
-      <div class="heading"><h2>论文目录</h2><span class="contribution-key">† 同等贡献（共同第一作者）</span></div>
+      <div class="heading"><h2>论文</h2><span class="contribution-key">† 同等贡献（共同第一作者）</span></div>
       <div class="filters" hidden>
         <button data-filter="all" aria-pressed="true">全部 <small>17</small></button><button data-filter="accepted" aria-pressed="false">已录用 <small>4</small></button><button data-filter="published" aria-pressed="false">已发表 <small>10</small></button><button data-filter="preprints" aria-pressed="false">公开稿件 <small>3</small></button>
         <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="搜索论文" placeholder="标题、作者、会议"></label>

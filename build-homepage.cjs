@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { icon, figure, plate } = require("./graphics.cjs");
+const { icon, figure } = require("./graphics.cjs");
 const { distinctions, experience, links, models, publications, accepted, preprints, equalContribution, competitions, resources, shortCourses, copy } = require('./content.cjs');
 const notes = require('./papers.cjs');
 const {interests,studies,ongoing} = require('./research.cjs');
@@ -18,7 +18,13 @@ const labelProfiles = [
   ['ORCID', links.orcid],
   ['Researchr', links.conference], ['LinkedIn', links.linkedin],
 ];
-const sections = ['research','publications','experience','education','activities','contact'];
+const sections = ['about','news','research','publications','education','contact'];
+const news = [
+  ['2026', 'Four first-author papers accepted for ICSE 2027 SEIP, AAAI 2027 Main Technical Track, and EACL 2027 Findings.', '四篇第一作者论文获 ICSE 2027 SEIP、AAAI 2027 Main Technical Track 和 EACL 2027 Findings 录用。'],
+  ['2026', 'Completed a BEng (Hons) in Data Science and Big Data Technology with First-Class Honours.', '完成数据科学与大数据技术工学学士课程，获一等荣誉学位。'],
+  ['2025', 'Presented research on automated compliance detection at RANLP 2025.', '在 RANLP 2025 报告自动化合规检测研究。'],
+  ['2024', 'Co-authored EGGesture, published in ACM Multimedia 2024.', '合作论文 EGGesture 发表于 ACM Multimedia 2024。'],
+];
 
 const records = new Map([...publications, ...accepted, ...preprints, ...competitions].map(row => [row[0], row]));
 if (records.size !== publications.length + accepted.length + preprints.length + competitions.length) {
@@ -68,7 +74,7 @@ function page(lang) {
   const w = copy[lang], zh = lang === 'zh';
   const pageLang = zh ? 'zh-Hans' : 'en';
   const canonical = origin + (zh ? 'zh.html' : '');
-  const title = zh ? '张郝伊 · 学术主页' : 'Haoyi Zhang | Software Engineering, Security & AI';
+  const title = zh ? '张郝伊 · 学术主页' : 'Haoyi Zhang | Academic Homepage';
   return `<!doctype html>
 <html lang="${pageLang}">
 <head>
@@ -96,7 +102,7 @@ function page(lang) {
   <a class="skip-link" href="#content">${e(w.skip)}</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""></a>
+      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""><span class="brand-name">Haoyi Zhang<small>${zh?'研究者主页':'Research notes'}</small></span></a>
       <nav aria-label="${zh?'主导航':'Main navigation'}">${sections.map((id,i)=>anchor('#'+id,w.nav[i])).join('')}</nav>
       <a class="lang" href="${zh?'index':'zh'}.html" hreflang="${zh?'en':'zh-Hans'}" lang="${zh?'en':'zh-Hans'}">${icon('globe')}${zh?'English':'中文'}</a>
     </div>
@@ -114,11 +120,33 @@ function page(lang) {
           <a href="${links.github}">${icon('github')}GitHub</a>
           <a href="${links.orcid}">ORCID ${icon('out')}</a>
         </div>
+        <div class="hero-facts" aria-label="${zh?'学术概览':'Academic snapshot'}">
+          <div><strong>4</strong><span>${zh?'第一作者录用论文':'first-author papers accepted'}</span></div>
+          <div><strong>10</strong><span>${zh?'已发表作品':'published works'}</span></div>
+          <div><strong>3</strong><span>${zh?'公开稿件':'public manuscripts'}</span></div>
+        </div>
       </div>
-      <img class="plate" src="paths.svg" width="640" height="375" alt="">
+      <aside class="profile-card">
+        <p class="profile-label">${zh?'研究概览':'Research at a glance'}</p>
+        <ul>
+          <li>${zh?'软件工程与可靠性':'Software engineering & reliability'}</li>
+          <li>${zh?'程序分析与软件安全':'Program analysis & software security'}</li>
+          <li>${zh?'鲁棒算法与可验证证明':'Robust algorithms & certifiable proofs'}</li>
+          <li>${zh?'代码智能与评测':'AI for code & evaluation'}</li>
+        </ul>
+        <div class="profile-rule"></div>
+        <p class="profile-label">${zh?'教育经历':'Education'}</p>
+        <p class="profile-value">${zh?'利物浦大学一等荣誉工学学士':'First-Class BEng (Hons)'}</p>
+        <p class="profile-muted">${zh?'西交利物浦大学完成课程':'University of Liverpool · XJTLU'}</p>
+      </aside>
+    </section>
+    <section class="wrap news" id="news" aria-labelledby="news-heading">
+      <div class="section-kicker"><h2 id="news-heading">${zh?'最新消息':'News'}</h2><span>${zh?'按时间倒序':'Recent updates'}</span></div>
+      <ol class="news-list">${news.map(([date,en,cn])=>'<li><time>'+e(date)+'</time><p>'+e(zh?cn:en)+'</p></li>').join('')}</ol>
     </section>
     <section class="wrap highlights" id="research">
-      <div class="heading"><h2>${zh?'2027 年录用论文':'Accepted for 2027'}</h2><span>${zh?'四篇第一作者论文':'Four first-author papers'}</span></div>
+      <div class="heading"><h2>${zh?'研究':'Research'}</h2><span>${zh?'四个正在推进的问题':'Four questions I am pursuing'}</span></div>
+      <p class="research-lead">${zh?'我的研究围绕一个共同目标展开：让软件系统、算法结论和代码智能的结果更容易被检查、复现和信任。下面四项工作分别从运行时观测、概率推断、鲁棒优化和语言学习切入。':'Across my work, I ask how software systems, algorithmic conclusions, and code intelligence can become easier to inspect, reproduce, and trust. These four projects approach that goal through runtime observation, probabilistic inference, robust optimization, and language learning.'}</p>
       <div class="index">${accepted.map(([id],i)=>`
         <a href="#work-${id}">
           <span>${['ICSE · SEIP','AAAI · Main Track','AAAI · Main Track','EACL · Findings'][i]}${icon('arrow')}</span>
@@ -127,7 +155,7 @@ function page(lang) {
       </div>
     </section>
     <section class="wrap section" id="publications">
-      <div class="heading"><h2>${w.nav[1]}</h2><span class="contribution-key">† ${w.contribution}</span></div>
+      <div class="heading"><h2>${w.nav[3]}</h2><span class="contribution-key">† ${w.contribution}</span></div>
       <div class="filters" hidden>
         ${[['all',zh?'全部':'All',accepted.length+publications.length+preprints.length],['accepted',zh?'已录用':'Accepted',accepted.length],['published',zh?'已发表':'Published',publications.length],['preprints',zh?'公开稿件':'Preprints',preprints.length]].map(([id,text,n])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${text} <small>${n}</small></button>`).join('')}
         <label>${icon('search')}<input type="search" aria-label="${zh?'搜索论文':'Search papers'}" placeholder="${zh?'标题、作者、会议':'Title, author, venue'}"></label>
@@ -221,7 +249,6 @@ function page(lang) {
 `.replace(/^[ \t]+\n/gm, '');
 }
 
-fs.writeFileSync(path.join(__dirname,'paths.svg'),plate());
 fs.writeFileSync(path.join(__dirname,'index.html'), page('en'));
 fs.writeFileSync(path.join(__dirname,'zh.html'), page('zh'));
 fs.writeFileSync(path.join(__dirname,'404.html'), `<!doctype html>
