@@ -8,7 +8,8 @@
   <meta name="author" content="Haoyi Zhang">
   <meta property="og:title" content="Haoyi Zhang | Academic Homepage">
   <meta property="og:description" content="I study software reliability, security and algorithms. My work asks what a program trace leaves out, where generated code comes from and how to verify a result without repeating the search.">
-  <script src="portfolio.js?v=20261217b" defer></script>
+  <script>try{const p=localStorage.getItem('hz-theme');if(p==='light'||p==='dark')document.documentElement.dataset.theme=p}catch{}</script>
+  <script src="portfolio.js?v=20261217c" defer></script>
   <link rel="alternate" hreflang="x-default" href="https://haoyi-zhang.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://haoyi-zhang.github.io/">
@@ -19,14 +20,16 @@
   <link rel="alternate" hreflang="en" href="https://haoyi-zhang.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://haoyi-zhang.github.io/zh.html">
   <link rel="icon" href="monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=20261217b">
+  <link rel="stylesheet" href="portfolio.css?v=20261217c">
 </head>
 <body id="top">
   <a class="skip-link" href="#content">Skip to content</a>
   <header>
+    <div class="progress" aria-hidden="true"></div>
     <div class="wrap bar">
       <a class="brand" href="#about" aria-label="Haoyi Zhang"><img src="monogram.svg" width="44" height="30" alt=""></a>
       <nav id="nav" aria-label="Main navigation"><a href="#publications">Publications</a><a href="#experience">Current work</a><a href="#collaborators">Collaborators</a><a href="#education">Education</a><a href="#activities">Service</a><a href="#contact">Contact</a></nav>
+      <button class="theme" hidden aria-label="Dark mode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 1v1m0 20v1M1 12h1m20 0h1M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg></button>
       <a class="lang" href="zh.html" hreflang="zh-Hans" lang="zh-Hans"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></svg>中文</a>
       <button class="menu" aria-expanded="false" aria-controls="nav" hidden>Menu <span></span></button>
     </div>
@@ -42,21 +45,72 @@
           <a href="mailto:hyeliozhang@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></svg>Email</a>
           <a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&hl=en"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-6 11 6-11 6zM5 12v5q7 6 14 0v-5M22 10v7"/></svg>Google Scholar</a>
           <a href="https://github.com/Haoyi-Zhang"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-3q0-2-1-2.6c4-.6 7-2 7-7 0-1.6-.7-3-2-4q.6-2-.1-3.4-2 .1-4 1.6a13 13 0 0 0-6 0Q7 2 5 2q-.6 1.5 0 3.4-2 1.7-2 4c0 5 3 6.4 7 7Q9 17 9 19"/></svg>GitHub</a>
-          <a href="https://orcid.org/0009-0009-3693-786X">ORCID</a>
+          <a href="https://orcid.org/0009-0009-3693-786X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 10v6m0-9v.2M11 8v8h2a4 4 0 0 0 0-8z"/></svg>ORCID</a>
         </div>
       </div>
-      <img class="landmark" src="paths.svg" width="640" height="375" alt="">
+      <div class="terrain" role="group" aria-label="Jump to an accepted paper">
+    <svg class="relief" viewBox="0 0 640 390" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#ff6938"/><stop offset="1" stop-color="#ffba7a"/>
+        </linearGradient>
+        <pattern id="map-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.2" fill="currentColor" opacity=".32"/>
+        </pattern>
+        <linearGradient id="ridge-0" x2="0" y2="1">
+          <stop class="ridge-top-0"/><stop offset="1" class="ridge-end"/>
+        </linearGradient><linearGradient id="ridge-1" x2="0" y2="1">
+          <stop class="ridge-top-1"/><stop offset="1" class="ridge-end"/>
+        </linearGradient><linearGradient id="ridge-2" x2="0" y2="1">
+          <stop class="ridge-top-2"/><stop offset="1" class="ridge-end"/>
+        </linearGradient><linearGradient id="ridge-3" x2="0" y2="1">
+          <stop class="ridge-top-3"/><stop offset="1" class="ridge-end"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="16" width="620" height="338" fill="url(#map-dots)"/>
+      <g class="solar"><circle cx="410" cy="109" r="95" fill="url(#sun)"/>
+        <circle cx="410" cy="109" r="106" stroke="#ff8853" stroke-width="1" opacity=".4"/></g>
+      <g class="range r0">
+      <path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91 V435 H-20Z" fill="url(#ridge-0)"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.05">
+      <path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 0.0)" opacity="0.84"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 2.9)" opacity="0.79"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 5.8)" opacity="0.74"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 8.7)" opacity="0.69"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 11.6)" opacity="0.63"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 14.5)" opacity="0.58"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 17.4)" opacity="0.53"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 20.3)" opacity="0.48"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 23.2)" opacity="0.43"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 26.1)" opacity="0.38"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 29.0)" opacity="0.33"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 31.9)" opacity="0.27"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 34.8)" opacity="0.22"/><path d="M-20 236 C70 216 102 170 160 182 S265 105 319 126 S399 171 466 114 S579 51 688 91" transform="translate(0 37.7)" opacity="0.17"/>
+      </g></g><g class="range r1">
+      <path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131 V435 H-20Z" fill="url(#ridge-1)"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.05">
+      <path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 0.0)" opacity="0.84"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 3.0)" opacity="0.80"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 6.0)" opacity="0.77"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 9.0)" opacity="0.73"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 12.0)" opacity="0.70"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 15.0)" opacity="0.66"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 18.0)" opacity="0.62"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 21.0)" opacity="0.59"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 24.0)" opacity="0.55"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 27.0)" opacity="0.52"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 30.0)" opacity="0.48"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 33.0)" opacity="0.44"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 36.0)" opacity="0.41"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 39.0)" opacity="0.37"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 42.0)" opacity="0.34"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 45.0)" opacity="0.30"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 48.0)" opacity="0.26"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 51.0)" opacity="0.23"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 54.0)" opacity="0.19"/><path d="M-20 249 C55 263 142 189 206 207 S319 89 410 160 S521 215 584 163 S654 134 694 131" transform="translate(0 57.0)" opacity="0.16"/>
+      </g></g><g class="range r2">
+      <path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170 V435 H-20Z" fill="url(#ridge-2)"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.05">
+      <path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 0.0)" opacity="0.84"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 3.9)" opacity="0.81"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 7.8)" opacity="0.78"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 11.7)" opacity="0.75"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 15.6)" opacity="0.71"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 19.5)" opacity="0.68"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 23.4)" opacity="0.65"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 27.3)" opacity="0.62"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 31.2)" opacity="0.59"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 35.1)" opacity="0.56"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 39.0)" opacity="0.53"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 42.9)" opacity="0.50"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 46.8)" opacity="0.46"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 50.7)" opacity="0.43"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 54.6)" opacity="0.40"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 58.5)" opacity="0.37"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 62.4)" opacity="0.34"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 66.3)" opacity="0.31"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 70.2)" opacity="0.28"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 74.1)" opacity="0.25"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 78.0)" opacity="0.21"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 81.9)" opacity="0.18"/><path d="M-20 282 C87 285 157 189 233 233 S359 281 446 202 S568 104 686 170" transform="translate(0 85.8)" opacity="0.15"/>
+      </g></g><g class="range r3">
+      <path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242 V435 H-20Z" fill="url(#ridge-3)"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.05">
+      <path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 0.0)" opacity="0.84"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 4.8)" opacity="0.79"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 9.6)" opacity="0.74"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 14.4)" opacity="0.70"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 19.2)" opacity="0.65"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 24.0)" opacity="0.60"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 28.8)" opacity="0.55"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 33.6)" opacity="0.50"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 38.4)" opacity="0.46"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 43.2)" opacity="0.41"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 48.0)" opacity="0.36"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 52.8)" opacity="0.31"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 57.6)" opacity="0.26"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 62.4)" opacity="0.22"/><path d="M-20 351 C57 332 133 284 226 291 S343 330 486 224 S594 194 684 242" transform="translate(0 67.2)" opacity="0.17"/>
+      </g></g>
+      <path d="M-4 278 L102 235 L236 151 L361 198 L508 102 L661 145" class="route-shadow" stroke-width="9"/>
+      <path d="M-4 278 L102 235 L236 151 L361 198 L508 102 L661 145" class="route" stroke-width="3.4" pathLength="1"/>
+      <path d="M-4 278 L102 235 L236 151 L361 198 L508 102 L661 145" class="trace" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+    </svg>
+    <a class="pin" href="#work-spanlife" aria-label="ICSE 2027 · Software Engineering in Practice (SEIP): SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services" style="left:15.9375%;top:60.256410256410255%">
+      <span class="dot"></span><span class="pin-label">ICSE<span>SpanLife</span></span></a><a class="pin" href="#work-credal-ratio" aria-label="AAAI 2027 · Main Technical Track: One Extra Coordinate for Exact, Certifiable Credal Ratios" style="left:36.875%;top:38.717948717948715%">
+      <span class="dot"></span><span class="pin-label">AAAI<span>Credal ratios</span></span></a><a class="pin" href="#work-robust-path" aria-label="AAAI 2027 · Main Technical Track: Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty" style="left:56.40625%;top:50.76923076923077%">
+      <span class="dot"></span><span class="pin-label">AAAI<span>Robust paths</span></span></a><a class="pin" href="#work-eacl-code-before-curriculum" aria-label="EACL 2027 Findings: Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory" style="left:79.375%;top:26.153846153846153%">
+      <span class="dot"></span><span class="pin-label">EACL<span>Grammar learning</span></span></a>
+  </div>
     </section>
     <section class="wrap section" id="publications">
       <div class="heading pub-heading">
         <h2>Publications</h2>
         <div class="filters" hidden>
+          <div class="segments" role="group" aria-label="Publication type">
           <button data-filter="all" aria-pressed="true">All</button><button data-filter="accepted" aria-pressed="false">Accepted</button><button data-filter="published" aria-pressed="false">Published</button><button data-filter="preprints" aria-pressed="false">Manuscripts</button>
+          </div>
           <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="Search all titles, authors and venues" placeholder="Search all work"></label>
+          <button class="density" hidden aria-pressed="false" aria-label="Compact list"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v6H3zM3 14h18v6H3z"/></svg></button>
         </div>
       </div>
       <p class="match-count" aria-live="polite"></p>
-      <p role="status" id="no-results" hidden>No matching papers. Try a different keyword or category.</p>
+      <p role="status" id="no-results" hidden>No matching papers. Try a different keyword or category. <button class="reset-results">Clear filters</button></p>
       <div id="news"></div>
       <section class="work-group" id="accepted" aria-labelledby="accepted-heading">
         <h3 class="sr-only" id="accepted-heading">Accepted papers</h3>
@@ -65,18 +119,20 @@
       <svg class="figure" viewBox="0 0 212 136" role="img" aria-label="Originally, cleanup continued beyond the span. The fix covers it." fill="none" stroke-linejoin="round" stroke-linecap="round">
     <path stroke="#c4d0cf" stroke-dasharray="2 4" d="M20 21v97M132 21v97M189 21v97"/>
     <path stroke="#bf4b24" fill="#f8ddca" d="M132 39h57v14h-57z" stroke-dasharray="3 3"/>
-    <path fill="#214868" d="M20 39h112v14H20zM20 90h169v14H20z"/>
+    <path fill="#214868" d="M20 39h112v14H20z"/>
+    <path class="fixed" fill="#214868" d="M20 90h169v14H20z"/>
     <path stroke="#bf4b24" stroke-width="2" d="M132 35v22M189 86v22"/>
     <text x="20" y="30" fill="#254861">Before</text><text x="138" y="30" fill="#bf4b24">cleanup</text><text x="20" y="81" fill="#254861">After</text>
     <path stroke="#899fa7" d="M20 119h173l-5-3m5 3-5 3"/></svg>
       <div class="paper-body">
         <p class="venue"><span class="venue-full">ICSE 2027 · Software Engineering in Practice (SEIP)</span><span class="venue-short" title="ICSE 2027 · Software Engineering in Practice (SEIP)">ICSE 2027 · SEIP</span> <span class="work-status">Accepted</span></p>
-        <h4 lang="en">SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services</h4>
+        <h4 lang="en"><span class="plain-title" data-note="note-spanlife">SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services</span></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Daniel Tang</p>
         <p class="result">In all 10 trials on a UiPath tracing decorator, the span ended before cleanup finished. Closing the inner generator first fixed all 10 cases.</p>
         <div class="actions">
-          <details class="explanation"><summary>What did the trace miss?</summary><p>When a caller stops reading from an asynchronous generator, its cleanup code can still be running. SpanLife compares trace boundaries with an independent observation of the work. We tested the change on a pinned version of the decorator and saw no new failures in 100 regression runs.</p><p>SpanLife distinguishes time in a queue from time on a worker. It reports an inconclusive result when the operation boundaries cannot be observed independently.</p></details>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Daniel Tang. SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services. ICSE 2027 · Software Engineering in Practice (SEIP) (accepted)" aria-live="polite">Copy citation</button>
+          <details class="explanation" id="note-spanlife"><summary>What did the trace miss?</summary><p>When a caller stops reading from an asynchronous generator, its cleanup code can still be running. SpanLife compares trace boundaries with an independent observation of the work. We tested the change on a pinned version of the decorator and saw no new failures in 100 regression runs.</p><p>SpanLife distinguishes time in a queue from time on a worker. It reports an inconclusive result when the operation boundaries cannot be observed independently.</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Daniel Tang. SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services. ICSE 2027 · Software Engineering in Practice (SEIP) (accepted)" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -90,12 +146,13 @@
     <text x="37" y="24" fill="#254861">P(A ∩ E)</text><text x="158" y="128" fill="#254861">P(E)</text><text x="140" y="49" fill="#bf4b24">bound</text></svg>
       <div class="paper-body">
         <p class="venue"><span class="venue-full">AAAI 2027 · Main Technical Track</span><span class="venue-short" title="AAAI 2027 · Main Technical Track">AAAI 2027 · Main Track</span> <span class="work-status">Accepted</span></p>
-        <h4 lang="en">One Extra Coordinate for Exact, Certifiable Credal Ratios</h4>
+        <h4 lang="en"><span class="plain-title" data-note="note-credal-ratio">One Extra Coordinate for Exact, Certifiable Credal Ratios</span></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
         <p class="result">Keeping the probability of the evidence lets us certify an exact conditional bound even when some models assign that evidence zero probability.</p>
         <div class="actions">
-          <details class="explanation"><summary>Why does one number change the answer?</summary><p>In a credal network, several probability distributions can fit the same constraints. A standard scalar test can return zero both at the true upper bound and above it when a distribution assigns zero probability to the evidence.</p><p>We carry the evidence probability through factor elimination. A certificate then proves two claims separately: no admissible model beats the bound, and a model that gives the evidence positive probability attains it.</p></details>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. One Extra Coordinate for Exact, Certifiable Credal Ratios. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite">Copy citation</button>
+          <details class="explanation" id="note-credal-ratio"><summary>Why does one number change the answer?</summary><p>In a credal network, several probability distributions can fit the same constraints. A standard scalar test can return zero both at the true upper bound and above it when a distribution assigns zero probability to the evidence.</p><p>We carry the evidence probability through factor elimination. A certificate then proves two claims separately: no admissible model beats the bound, and a model that gives the evidence positive probability attains it.</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. One Extra Coordinate for Exact, Certifiable Credal Ratios. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -107,12 +164,13 @@
       <text x="14" y="52" fill="#254861">s</text><text x="190" y="39" fill="#254861">t</text></svg>
       <div class="paper-body">
         <p class="venue"><span class="venue-full">AAAI 2027 · Main Technical Track</span><span class="venue-short" title="AAAI 2027 · Main Technical Track">AAAI 2027 · Main Track</span> <span class="work-status">Accepted</span></p>
-        <h4 lang="en">Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty</h4>
+        <h4 lang="en"><span class="plain-title" data-note="note-robust-path">Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty</span></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
         <p class="result">With nonnegative interval costs, one scan of the edges suffices to check a route’s certificate. Deciding whether any route meets the same guarantee is NP-complete.</p>
         <div class="actions">
-          <details class="explanation"><summary>How do we check a route?</summary><p>For a fixed path with nonnegative interval costs, we reduce the worst-case cost ratio test to a single deterministic shortest-path inequality. An independent checker can verify the certificate in one pass over the edges using exact arithmetic.</p><p>The difficulty changes when the route is unknown. Deciding whether any path meets a given factor is NP-complete even when the optimal cost is positive in every scenario.</p></details>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite">Copy citation</button>
+          <details class="explanation" id="note-robust-path"><summary>How do we check a route?</summary><p>For a fixed path with nonnegative interval costs, we reduce the worst-case cost ratio test to a single deterministic shortest-path inequality. An independent checker can verify the certificate in one pass over the edges using exact arithmetic.</p><p>The difficulty changes when the route is unknown. Deciding whether any path meets a given factor is NP-complete even when the optimal cost is positive in every scenario.</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -124,12 +182,13 @@
     <text x="83" y="29" fill="#254861">L</text><text x="143" y="39" fill="#254861">L′</text></svg>
       <div class="paper-body">
         <p class="venue"><span class="venue-full">EACL 2027 Findings</span><span class="venue-short" title="EACL 2027 Findings">EACL 2027 Findings</span> <span class="work-status">Accepted</span></p>
-        <h4 lang="en">Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory</h4>
+        <h4 lang="en"><span class="plain-title" data-note="note-eacl-code-before-curriculum">Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory</span></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
         <p class="result">On the same positive examples, switching from a list of allowed patterns to a list of forbidden ones can change whether a learner identifies the correct language.</p>
         <div class="actions">
-          <details class="explanation"><summary>What changes if the examples stay the same?</summary><p>The learner selects the shortest description consistent with everything it has seen. It identifies the target from every complete stream of positive examples exactly when its code prefers the target to every strict superset.</p><p>We establish the reversal for strictly local languages of fixed order. If the learner remembers only a fixed window of examples, it also matters how often the relevant patterns recur.</p></details>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory. EACL 2027 Findings (accepted)" aria-live="polite">Copy citation</button>
+          <details class="explanation" id="note-eacl-code-before-curriculum"><summary>What changes if the examples stay the same?</summary><p>The learner selects the shortest description consistent with everything it has seen. It identifies the target from every complete stream of positive examples exactly when its code prefers the target to every strict superset.</p><p>We establish the reversal for strictly local languages of fixed order. If the learner remembers only a fixed window of examples, it also matters how often the relevant patterns recur.</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory. EACL 2027 Findings (accepted)" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li></ol>
@@ -147,7 +206,8 @@
         <p class="work-note">A watermark can help identify which model wrote a program. We argue that treating this signal as evidence of safety can hide the very behavior a reviewer needs to check.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3805553">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang. The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191. https://doi.org/10.1145/3803437.3805553" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang. The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191. https://doi.org/10.1145/3803437.3805553" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -160,7 +220,8 @@
         <p class="work-note">SPECTRA infers what Solidity functions do from their code. It analyzed 216 of 220 contracts in our benchmark and inferred 1,381 function specifications.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3807384">DOI</a></li><li><a href="https://github.com/Haoyi-Zhang/SPECTRA">Source code</a></li><li><a href="https://www.ndss-symposium.org/wp-content/uploads/ndss26-poster-21.pdf">Earlier NDSS 2026 poster (PDF)</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference. FSE Companion 2026 · pp. 1402–1403. https://doi.org/10.1145/3803437.3807384" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference. FSE Companion 2026 · pp. 1402–1403. https://doi.org/10.1145/3803437.3807384" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -173,7 +234,8 @@
         <p class="work-note">ConstantGuard tracks how secret values influence timing in C programs. On 84 functions it classified 92.86% correctly, 14.57 percentage points above a rules-only baseline.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3806671">DOI</a></li><li><a href="https://github.com/Haoyi-Zhang/ConstantGuard">Source code</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang. ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code. FSE Companion 2026 · pp. 1396–1397. https://doi.org/10.1145/3803437.3806671" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang. ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code. FSE Companion 2026 · pp. 1396–1397. https://doi.org/10.1145/3803437.3806671" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -186,7 +248,8 @@
         <p class="work-note">On 355 WebAssembly test cases, combining static checks and source-level clues with runtime evidence raised the detection rate from 8.17% for runtime checks alone to 86.48%.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3807382">DOI</a></li><li><a href="https://github.com/Haoyi-Zhang/WasmCert">Code and data</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly. FSE Companion 2026 · pp. 1398–1399. https://doi.org/10.1145/3803437.3807382" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly. FSE Companion 2026 · pp. 1398–1399. https://doi.org/10.1145/3803437.3807382" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -199,7 +262,8 @@
         <p class="work-note">SentryLine records the first action that exceeds a Python plugin’s permissions. In our test suite the combined monitor blocked all 72 misuse cases and let all 28 benign workloads run.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3837729.3839591">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. SentryLine: Reviewable Capability Traces for CPython Plugin Hosts. SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243. https://doi.org/10.1145/3837729.3839591" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. SentryLine: Reviewable Capability Traces for CPython Plugin Hosts. SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243. https://doi.org/10.1145/3837729.3839591" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -212,7 +276,8 @@
         <p class="work-note">A small bug fix leaves little room for a watermark. We propose tracing a repair tool through a pattern of changes across multiple patches instead of marking every patch separately.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3805552">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang. Who Wrote This Patch? Toward Accountable Automated Program Repair. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186. https://doi.org/10.1145/3803437.3805552" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang. Who Wrote This Patch? Toward Accountable Automated Program Repair. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186. https://doi.org/10.1145/3803437.3805552" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -225,7 +290,8 @@
         <p class="work-note">Gesture generators tend to repeat common movements. We use the entropy of the gesture codebook to adjust how the model learns from rare movements, and evaluate it on Trinity and BEAT.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3664647.3681392">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Yiyong Xiao, Kai Shu, Haoyi Zhang, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao. EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation. ACM Multimedia 2024 · pp. 6113–6122. https://doi.org/10.1145/3664647.3681392" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Yiyong Xiao, Kai Shu, Haoyi Zhang, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao. EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation. ACM Multimedia 2024 · pp. 6113–6122. https://doi.org/10.1145/3664647.3681392" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -238,7 +304,8 @@
         <p class="work-note">MSESTA groups traffic observations into time windows of different lengths. It passes summaries between scales to model long-range traffic patterns, which we tested on four real-world datasets.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1016/j.neunet.2026.109361">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction. Neural Networks 205 (2027), Part A · article 109361. https://doi.org/10.1016/j.neunet.2026.109361" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction. Neural Networks 205 (2027), Part A · article 109361. https://doi.org/10.1016/j.neunet.2026.109361" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -251,7 +318,8 @@
         <p class="work-note">We tested four language models against four privacy regulations. The best model for locating a file was not the best at pinpointing the line of code.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3774748.3795659">DOI</a></li></ul>
-          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. Exploring Large Language Models for Compliance Violation Detection in Android Apps. ICSE Companion 2026 · pp. 417–418. https://doi.org/10.1145/3774748.3795659" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. Exploring Large Language Models for Compliance Violation Detection in Android Apps. ICSE Companion 2026 · pp. 417–418. https://doi.org/10.1145/3774748.3795659" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -264,7 +332,8 @@
         <p class="work-note">When clocks disagree, which network path was faster? RaceCert either certifies a decision or gives concrete timing scenarios that explain why several answers fit one trace.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://doi.org/10.1145/3795866.3848465">DOI</a></li><li><a href="https://github.com/Haoyi-Zhang/RaceCert">Demo and code</a></li><li><a href="https://www.sigmobile.org/mobicom/2026/accepted_demos.html">MobiCom demo listing</a></li></ul>
-          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. Demo: RaceCert: Exact Certificates for Two-Path Races. ACM MobiCom 2026 · pp. 1843–1845. https://doi.org/10.1145/3795866.3848465" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. Demo: RaceCert: Exact Certificates for Two-Path Races. ACM MobiCom 2026 · pp. 1843–1845. https://doi.org/10.1145/3795866.3848465" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li></ol>
@@ -281,7 +350,8 @@
         <p class="work-note">We evaluated 11 methods on 1,951 annotated violations across 23 GDPR articles and 15 Android repositories. The strongest method depended on the task: ReAct for file localization, Qwen2.5-72B for line localization, and Claude Sonnet 4.5 for article-level macro-F1.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://arxiv.org/abs/2511.00619">arXiv</a></li><li><a href="https://github.com/Haoyi-Zhang/GDPR-Bench-Android">Code and data</a></li><li><a href="#talks">Related talk</a></li></ul>
-          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android. arXiv:2511.00619 · 2025. https://arxiv.org/abs/2511.00619" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android. arXiv:2511.00619 · 2025. https://arxiv.org/abs/2511.00619" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -294,7 +364,8 @@
         <p class="work-note">We tested six language models on Android compliance questions under Brazil’s LGPD, Singapore’s PDPA and Canada’s PIPEDA. CompliBench includes data preparation scripts and results for each task.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://arxiv.org/abs/2511.00624">arXiv</a></li><li><a href="https://github.com/Haoyi-Zhang/CompliBench/commit/21cad6c41586eb1a02f642c79df0791841631fbd">Code and data</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Can Large Language Models Detect Real-World Android Software Compliance Violations? arXiv:2511.00624 · 2025. https://arxiv.org/abs/2511.00624" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Can Large Language Models Detect Real-World Android Software Compliance Violations? arXiv:2511.00624 · 2025. https://arxiv.org/abs/2511.00624" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li>
@@ -307,7 +378,8 @@
         <p class="work-note">We reviewed 215 studies from April 2023 through July 2025. Few evaluated changes spanning an entire repository. The public manuscript includes the study list.</p>
         <div class="actions">
           <ul class="resource-links"><li><a href="https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">ResearchGate</a></li><li><a href="https://github.com/Haoyi-Zhang/Agent4SE_SLR">Study list</a></li></ul>
-          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Intelligent Agents for Software Engineering: A Systematic Literature Review. ResearchGate · 2025. https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review" aria-live="polite">Copy citation</button>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Intelligent Agents for Software Engineering: A Systematic Literature Review. ResearchGate · 2025. https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg><span>Copy citation</span></button>
+          <button class="permalink" hidden aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
         </div>
       </div>
     </li></ol>

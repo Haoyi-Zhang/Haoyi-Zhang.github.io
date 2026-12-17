@@ -39,7 +39,12 @@ for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   for (const [id,,,, url] of preprints) assert.ok(row(id).includes(url));
   assert.equal((section('published').match(/class="paper"/g) || []).length, publications.length);
   assert.equal((section('accepted').match(/class="paper"/g) || []).length, accepted.length);
+  assert.equal((h.match(/class="pin"/g)||[]).length,accepted.length);
+  assert.equal((h.match(/class="permalink"/g)||[]).length,17);
+  assert.ok(h.includes('class="theme"')&&h.includes('class="density"'));
   for (const [id,title,,venue] of accepted) {
+    assert.ok(h.includes('class="pin" href="#work-'+id+'"'));
+    assert.ok(row(id).includes('data-note="note-'+id+'"') && row(id).includes('id="note-'+id+'"'));
     for(const sentence of require('./papers.cjs')[id][lang]) assert.ok(row(id).includes(sentence));
     assert.ok(section('accepted').includes(title) && row(id).includes(venue));
     assert.ok(!section('published').includes(title) && row(id).includes(copy[lang].status.accepted));

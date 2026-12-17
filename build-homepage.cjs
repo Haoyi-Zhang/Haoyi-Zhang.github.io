@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { icon, figure } = require("./graphics.cjs");
+const { icon, figure, terrain } = require("./graphics.cjs");
 const { distinctions, experience, links, models, publications, accepted, preprints, equalContribution, competitions, resources, shortCourses, copy } = require('./content.cjs');
 const notes = require('./papers.cjs');
 const {interests,studies,ongoing,teams,people,projectCredits} = require('./research.cjs');
@@ -59,14 +59,15 @@ function workRow(row, words, source = 'publication') {
       ${feature ? figure(id,zh) : format}
       <div class="paper-body">
         ${metadata ? `<p class="venue">${metadata}${status ? ' <span class="work-status">' + e(words.status[status]) + '</span>' : ''}</p>` : ''}
-        <h4 lang="en">${titleMarkup}</h4>
+        <h4 lang="en">${feature?`<span class="plain-title" data-note="note-${id}">${titleMarkup}</span>`:titleMarkup}</h4>
         <p class="authors">${byline}</p>
         ${feature ? `<p class="result">${e(feature[0])}</p>` : ''}
         ${words.notes[id] ? '<p class="work-note">' + e(words.notes[id]) + '</p>' : ''}
         <div class="actions">
-          ${feature ? `<details class="explanation"><summary>${e(feature[1])}</summary><p>${e(feature[2])}</p><p>${e(feature[3])}</p></details>` : ''}
+          ${feature ? `<details class="explanation" id="note-${id}"><summary>${e(feature[1])}</summary><p>${e(feature[2])}</p><p>${e(feature[3])}</p></details>` : ''}
           ${related.length ? '<ul class="resource-links">' + related.map(([label,url]) => '<li>' + anchor(url,label) + '</li>').join('') + '</ul>' : ''}
-          ${source!=='competition' ? `<button class="cite" hidden data-cite="${e(cite)}" aria-live="polite">${zh?'复制引用':'Copy citation'}</button>` : ''}
+          ${source!=='competition' ? `<button class="cite" hidden data-cite="${e(cite)}" aria-live="polite">${icon('copy')}<span>${zh?'复制引用':'Copy citation'}</span></button>
+          <button class="permalink" hidden aria-live="polite">${icon('link')}<span>${zh?'复制链接':'Copy link'}</span></button>` : ''}
         </div>
       </div>
     </li>`;
@@ -87,7 +88,8 @@ function page(lang) {
   <meta name="author" content="Haoyi Zhang">
   <meta property="og:title" content="${e(title)}">
   <meta property="og:description" content="${e(w.intro)}">
-  <script src="portfolio.js?v=20261217b" defer></script>
+  <script>try{const p=localStorage.getItem('hz-theme');if(p==='light'||p==='dark')document.documentElement.dataset.theme=p}catch{}</script>
+  <script src="portfolio.js?v=20261217c" defer></script>
   <link rel="alternate" hreflang="x-default" href="${origin}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="${canonical}">
@@ -98,14 +100,16 @@ function page(lang) {
   <link rel="alternate" hreflang="en" href="${origin}">
   <link rel="alternate" hreflang="zh-Hans" href="${origin}zh.html">
   <link rel="icon" href="monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=20261217b">
+  <link rel="stylesheet" href="portfolio.css?v=20261217c">
 </head>
 <body id="top">
   <a class="skip-link" href="#content">${e(w.skip)}</a>
   <header>
+    <div class="progress" aria-hidden="true"></div>
     <div class="wrap bar">
       <a class="brand" href="#about" aria-label="Haoyi Zhang"><img src="monogram.svg" width="44" height="30" alt=""></a>
       <nav id="nav" aria-label="${zh?'主导航':'Main navigation'}">${Object.entries(w.nav).map(([id,name])=>anchor('#'+id,name)).join('')}</nav>
+      <button class="theme" hidden aria-label="${zh?'深色模式':'Dark mode'}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
       <a class="lang" href="${zh?'index':'zh'}.html" hreflang="${zh?'en':'zh-Hans'}" lang="${zh?'en':'zh-Hans'}">${icon('globe')}${zh?'English':'中文'}</a>
       <button class="menu" aria-expanded="false" aria-controls="nav" hidden>${zh?'目录':'Menu'} <span></span></button>
     </div>
@@ -123,21 +127,24 @@ function page(lang) {
           <a href="mailto:${links.email}">${icon('email')}${zh?'邮箱':'Email'}</a>
           <a href="${links.scholar}">${icon('scholar')}Google Scholar</a>
           <a href="${links.github}">${icon('github')}GitHub</a>
-          <a href="${links.orcid}">ORCID</a>
+          <a href="${links.orcid}">${icon('orcid')}ORCID</a>
         </div>
       </div>
-      <img class="landmark" src="paths.svg" width="640" height="375" alt="">
+      ${terrain(accepted,zh)}
     </section>
     <section class="wrap section" id="publications">
       <div class="heading pub-heading">
         <h2>${w.nav.publications}</h2>
         <div class="filters" hidden>
+          <div class="segments" role="group" aria-label="${zh?'论文分类':'Publication type'}">
           ${[['all',zh?'全部':'All'],['accepted',zh?'已录用':'Accepted'],['published',zh?'已发表':'Published'],['preprints',zh?'公开稿':'Manuscripts']].map(([id,text])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${text}</button>`).join('')}
+          </div>
           <label>${icon('search')}<input type="search" aria-label="${zh?'按标题、作者或会议搜索全部成果':'Search all titles, authors and venues'}" placeholder="${zh?'搜索全部论文':'Search all work'}"></label>
+          <button class="density" hidden aria-pressed="false" aria-label="${zh?'紧凑列表':'Compact list'}">${icon('list')}${icon('panels')}</button>
         </div>
       </div>
       <p class="match-count" aria-live="polite"></p>
-      <p role="status" id="no-results" hidden>${zh?'没有匹配的论文，请更换关键词或分类。':'No matching papers. Try a different keyword or category.'}</p>
+      <p role="status" id="no-results" hidden>${zh?'没有匹配的论文，请更换关键词或分类。':'No matching papers. Try a different keyword or category.'} <button class="reset-results">${zh?'清除筛选':'Clear filters'}</button></p>
       <div id="news"></div>
       <section class="work-group" id="accepted" aria-labelledby="accepted-heading">
         <h3 class="sr-only" id="accepted-heading">${e(w.accepted)}</h3>
@@ -257,7 +264,7 @@ fs.writeFileSync(path.join(__dirname,'zh.html'), page('zh'));
 fs.writeFileSync(path.join(__dirname,'404.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Page not found · Haoyi Zhang</title>
-<link rel="stylesheet" href="/portfolio.css?v=20261217b"></head>
+<link rel="stylesheet" href="/portfolio.css?v=20261217c"></head>
 <body><main class="wrap not-found"><p class="eyebrow">404</p><h1>Page not found</h1>
 <p>This address does not point to a page on the site.</p><p><a href="/">Go to the homepage</a> · <a href="/zh.html" lang="zh-Hans">返回中文主页</a></p></main></body></html>
 `);
