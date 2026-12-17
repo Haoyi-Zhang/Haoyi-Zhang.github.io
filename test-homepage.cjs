@@ -9,6 +9,10 @@ for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   const h = fs.readFileSync(path.join(__dirname, file), 'utf8');
   assert.doesNotMatch(h, /Haoyi-Zhang-CV|Doctoral Application|TOEFL|GRE General|\.pdf" download|landscape\.png/);
   assert.equal((h.match(/<details[ >]/g)||[]).length,26);
+  assert.match(h,/data-filter="all" aria-pressed="true"/);
+  assert.match(h,/href="#experience"/);
+  assert.match(h,/href="#collaborators"/);
+  assert.doesNotMatch(h,/under review at|planned submission|planned journal|投稿计划|审稿意见|submission id|decision pending/i);
   assert.equal((h.match(/class="figure"/g)||[]).length,accepted.length);
   assert.ok(h.indexOf('id="work-spanlife"')<h.indexOf('id="research"'));
   assert.doesNotMatch(h,/hero-facts|profile-card|research-lead/);
@@ -22,6 +26,15 @@ for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) {
     assert.equal(h.split('id="' + id + '"').length, 2, file + ': anchor ' + id);
   }
+  for(const [id] of publications) assert.ok(row(id).includes(copy[lang].notes[id]),id);
+  for(const person of ['Huaijin Ran','Tianfeng Liang','Yiyong Xiao','Kisub Kim']) assert.ok(section('collaborators').includes(person));
+  const {teams,studies,ongoing,projectCredits}=require('./research.cjs');
+  for(const {id,people} of teams) {
+    const group=section('experience').split('id="'+id+'"')[1].split('</article>')[0];
+    for(const name of people) assert.ok(group.includes(name.replace('Xunzhu Tang','Xunzhu (Daniel) Tang')),name);
+  }
+  assert.equal(projectCredits.length,ongoing.length);
+  for(const item of [...studies.flat(),...ongoing]) assert.ok(section('experience').includes(item[lang==='en'?2:3]),item[0]);
   for (const [id,,,, doi] of publications) assert.ok(row(id).includes('https://doi.org/' + doi));
   for (const [id,,,, url] of preprints) assert.ok(row(id).includes(url));
   assert.equal((section('published').match(/class="paper"/g) || []).length, publications.length);

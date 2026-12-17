@@ -11,7 +11,7 @@ node build-homepage.cjs
 node test-homepage.cjs
 ```
 
-The English and Chinese pages show selected papers first. Searching includes the full bibliography. With JavaScript disabled, all works and the navigation remain visible.
+The English and Chinese pages show the complete publication record by default. The current projects and collaborator sections link back to the relevant records. Searching includes the full bibliography. With JavaScript disabled, all works and the navigation remain visible.
 The homepage does not distribute a copy of the application CV.
 Only public-profile material belongs in this repository.
 Keep published citations, public manuscripts, research talks, and SRC decisions
