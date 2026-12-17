@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haoyi Zhang · Academic Homepage</title>
-  <meta name="description" content="Software analysis, security, and AI-assisted development">
+  <title>Haoyi Zhang | Software Engineering, Security &amp; AI</title>
+  <meta name="description" content="I study how to check what software actually does. I build tools to test Python services and trace the origins of generated code. I also design certificates that let others verify a result without repeating the search that produced it.">
   <meta name="author" content="Haoyi Zhang">
-  <meta property="og:title" content="Haoyi Zhang · Academic Homepage">
-  <meta property="og:description" content="Software analysis, security, and AI-assisted development">
+  <meta property="og:title" content="Haoyi Zhang | Software Engineering, Security &amp; AI">
+  <meta property="og:description" content="I study how to check what software actually does. I build tools to test Python services and trace the origins of generated code. I also design certificates that let others verify a result without repeating the search that produced it.">
+  <script src="portfolio.js" defer></script>
+  <link rel="alternate" hreflang="x-default" href="https://haoyi-zhang.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://haoyi-zhang.github.io/">
   <meta property="og:locale" content="en_US">
@@ -16,99 +18,144 @@
   <link rel="canonical" href="https://haoyi-zhang.github.io/">
   <link rel="alternate" hreflang="en" href="https://haoyi-zhang.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://haoyi-zhang.github.io/zh.html">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/homepage.css">
+  <link rel="icon" href="monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">HZ</span> Haoyi Zhang</a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#research">Research</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="languages" aria-label="Page language">
-        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
-        <a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
-      </div>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""></a>
+      <nav aria-label="Main navigation"><a href="#research">Recent papers</a><a href="#publications">Publications</a><a href="#experience">Collaborations</a><a href="#education">Education</a><a href="#activities">Service</a><a href="#contact">Contact</a></nav>
+      <a class="lang" href="zh.html" hreflang="zh-Hans" lang="zh-Hans"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></svg>中文</a>
     </div>
   </header>
-  <main class="wrap" id="content">
-    <section class="hero" id="about" aria-labelledby="name">
-      <div>
-        <p class="eyebrow">Academic homepage</p>
+  <main id="content">
+    <section class="wrap hero" id="about" aria-labelledby="name">
+      <div class="bio">
+        <p class="kicker">Software engineering & algorithms</p>
         <h1 id="name">Haoyi Zhang</h1>
-        <p class="tagline">Software analysis, security, and AI-assisted development</p>
-        <p class="intro">I study how to check what software actually does. I am interested in whether code follows access rules, whether a security patch breaks legitimate behavior, and what evidence makes AI-generated changes easier to review.</p>
-        <div class="profile-links">
-          <a class="primary-link" href="#research">Explore selected research</a>
-          <a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="https://github.com/Haoyi-Zhang">GitHub</a>
+        <p class="intro">I study how to check what software actually does. I build tools to test Python services and trace the origins of generated code. I also design certificates that let others verify a result without repeating the search that produced it.</p>
+        <p class="degree">I earned a first-class BEng from the University of Liverpool through Xi’an Jiaotong-Liverpool University.</p>
+        <div class="profiles">
+          <a class="primary" href="mailto:hyeliozhang@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></svg>Email me</a>
+          <a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&hl=en"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-6 11 6-11 6zM5 12v5q7 6 14 0v-5M22 10v7"/></svg>Google Scholar</a>
+          <a href="https://github.com/Haoyi-Zhang"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-3q0-2-1-2.6c4-.6 7-2 7-7 0-1.6-.7-3-2-4q.6-2-.1-3.4-2 .1-4 1.6a13 13 0 0 0-6 0Q7 2 5 2q-.6 1.5 0 3.4-2 1.7-2 4c0 5 3 6.4 7 7Q9 17 9 19"/></svg>GitHub</a>
+          <a href="https://orcid.org/0009-0009-3693-786X">ORCID <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </div>
-      <aside class="degree-card" aria-label="Education">
-        <p class="eyebrow">Education</p>
-        <p class="degree-university">University of Liverpool</p>
-        <p class="degree-honors">First-Class Honours</p>
-        <div class="degree-rule"></div>
-        <p class="degree-campus">Studied at<br><strong>Xi’an Jiaotong-Liverpool University</strong></p>
-        <a class="card-link" href="#education">Education details ↓</a>
-      </aside>
+      <img class="plate" src="paths.svg" width="640" height="375" alt="">
     </section>
-    <section class="section" id="research" aria-labelledby="research-heading">
-      <div class="section-head">
-        <h2 id="research-heading">Research</h2>
-        <p>I use program analysis, benchmarks, and executable checks to find out what software does and where its guarantees fall short.</p>
+    <section class="wrap highlights" id="research">
+      <div class="heading"><h2>Accepted for 2027</h2><span>Four first-author papers</span></div>
+      <div class="index">
+        <a href="#work-spanlife">
+          <span>ICSE · SEIP<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <strong>Tracing async Python</strong>
+        </a>
+        <a href="#work-credal-ratio">
+          <span>AAAI · Main Track<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <strong>Certifying credal ratios</strong>
+        </a>
+        <a href="#work-robust-path">
+          <span>AAAI · Main Track<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <strong>Checking a chosen path</strong>
+        </a>
+        <a href="#work-eacl-code-before-curriculum">
+          <span>EACL · Findings<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+          <strong>Learning from positive data</strong>
+        </a>
       </div>
-      <ol class="interests">
-        <li><span class="index" aria-hidden="true">01</span><div><h3>Software security and program analysis</h3><p>How can we recover useful security specifications when the code is all we have?</p><ul class="resource-links"><li><a href="#work-spectra">SPECTRA</a></li><li><a href="#work-wasmcert">WasmCert</a></li></ul></div></li><li><span class="index" aria-hidden="true">02</span><div><h3>AI-assisted software engineering</h3><p>What can provenance tell us about a generated change, and what still needs testing?</p><ul class="resource-links"><li><a href="#work-watermark">The Watermark Paradox</a></li><li><a href="#work-patch">Who Wrote This Patch?</a></li></ul></div></li><li><span class="index" aria-hidden="true">03</span><div><h3>Software compliance and evaluation</h3><p>What do language models and static analyzers miss when they look for violations in real Android code?</p><ul class="resource-links"><li><a href="#work-gdpr-bench">GDPR-Bench-Android</a></li><li><a href="#work-android-compliance">Android compliance study</a></li></ul></div></li><li><span class="index" aria-hidden="true">04</span><div><h3>Systems and verification</h3><p>What evidence can we provide about the behavior of systems when execution order or shared state matters?</p><ul class="resource-links"><li><a href="#work-racecert">RaceCert</a></li><li><a href="#work-waymasks">Way Masks Are Not Isolation</a></li></ul></div></li>
-      </ol>
     </section>
-    <section class="section education" id="education" aria-labelledby="education-heading">
-      <div class="section-head"><h2 id="education-heading">Education</h2></div>
-      <div class="education-row">
-        <p class="time">September 2022 – July 2026</p>
-        <div>
-          <h3>University of Liverpool</h3>
-          <p class="degree-name">BEng (Hons) in Data Science and Big Data Technology with Contemporary Entrepreneurialism</p>
-          <p class="honors">First-Class Honours</p>
-          <p class="muted">Completed the programme at Xi’an Jiaotong-Liverpool University (XJTLU) in Suzhou, China. The degree was awarded by the University of Liverpool.</p>
-        </div>
+    <section class="wrap section" id="publications">
+      <div class="heading"><h2>Publications</h2><span class="contribution-key">† Equal contribution</span></div>
+      <div class="filters" hidden>
+        <button data-filter="all" aria-pressed="true">All <small>17</small></button><button data-filter="accepted" aria-pressed="false">Accepted <small>4</small></button><button data-filter="published" aria-pressed="false">Published <small>10</small></button><button data-filter="preprints" aria-pressed="false">Preprints <small>3</small></button>
+        <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="Search papers" placeholder="Title, author, venue"></label>
       </div>
-      <section class="training" id="short-courses" aria-labelledby="training-heading">
-        <h3 id="training-heading">Short courses</h3>
-        <div>
-          <p class="training-title"><a href="https://www.oxfordml.school/2025-replearning">Oxford Machine Learning Summer School (OxML 2025)</a></p>
-          <p class="venue">AI for Global Goals</p>
-          <ul class="course-list">
-            <li><span lang="en">MLx Representation Learning &amp; Generative AI</span><span class="venue">7–10 August 2025 · In person, Oxford</span></li><li><span lang="en">MLx Generative AI</span><span class="venue">5–7 June 2025 · Online</span></li><li><span lang="en">MLx Fundamentals</span><span class="venue">1–2 and 8–9 May 2025 · Online</span></li>
-          </ul>
-        </div>
-      </section>
-    </section>
-    <section class="section" id="publications" aria-labelledby="publications-heading">
-      <div class="section-head"><h2 id="publications-heading">Publications</h2></div>
-      <nav class="work-nav" aria-label="Research outputs">
-        <a href="#accepted">Accepted papers</a>
-        <a href="#published">Published work</a>
-        <a href="#preprints">Public manuscripts</a>
-        <a href="#talks">Research talks</a>
-        <a href="#src">Student Research Competition</a>
-      </nav>
+      <p class="match-count" aria-live="polite"></p>
+      <p role="status" id="no-results" hidden>No matching papers. Try a different keyword or category.</p>
       <section class="work-group" id="accepted" aria-labelledby="accepted-heading">
         <div class="work-head"><h3 id="accepted-heading">Accepted papers</h3></div>
         <ol class="papers">
+    <li class="paper" id="work-spanlife">
+      <span class="paper-type"><b>ICSE 2027</b>SEIP</span>
+      <div>
+        <h4 lang="en">SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services</h4>
+        <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Daniel Tang</p>
+        <p class="venue">ICSE 2027 · Software Engineering in Practice (SEIP) <span class="work-status">Accepted</span></p>
+        <p class="result">A Python service can report that an operation has finished while its cleanup code is still running. SpanLife checks the start and end of each trace against the work it claims to measure.</p>
+        <details class="explanation"><summary>What did the trace miss?</summary><div>
+          <div><p>An asynchronous generator can keep working after its caller stops reading. In a pinned version of a UiPath tracing decorator, closing the generator early ended the span before cleanup in all 10 trials. Closing the inner generator first fixed all 10 cases. We saw no new failures in 100 regression runs.</p><p>SpanLife distinguishes time in a queue from time on a worker. It reports an inconclusive result when the operation boundaries cannot be observed independently.</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 32v157M210 32v157M310 32v157M410 32v157" stroke-dasharray="3 6" opacity=".28"/>
+    <rect class="miss" x="310" y="42" width="100" height="80" rx="5" fill="currentColor" opacity=".13"/>
+    <text x="110" y="23" class="" stroke="none" fill="currentColor">start</text><text x="275" y="23" class="" stroke="none" fill="currentColor">return</text><text x="379" y="23" class="" stroke="none" fill="currentColor">closed</text>
+    <text x="5" y="64" class="" stroke="none" fill="currentColor">Operation</text><text x="5" y="112" class="" stroke="none" fill="currentColor">Original</text><text x="5" y="174" class="" stroke="none" fill="currentColor">Fixed</text>
+    <path d="M110 59H410M110 169H410" stroke-width="12" class="good"/>
+    <path d="M110 107H310" stroke-width="12" class="miss"/>
+    <circle cx="110" cy="59" r="7" class="good" stroke-width="3" fill="white"/><circle cx="410" cy="59" r="7" class="good" stroke-width="3" fill="white"/><circle cx="310" cy="107" r="7" class="miss" stroke-width="3" fill="white"/><circle cx="410" cy="169" r="7" class="good" stroke-width="3" fill="white"/>
+    <text x="320" y="91" class="miss" stroke="none" fill="currentColor">cleanup</text><text x="321" y="110" class="miss" stroke="none" fill="currentColor">missed</text>
+    <path d="M110 201H475l-8-5m8 5-8 5" opacity=".45"/></svg>
+        </div></details>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Daniel Tang. SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services. ICSE 2027 · Software Engineering in Practice (SEIP) (accepted)">Copy citation</button>
+      </div>
+    </li>
+    <li class="paper" id="work-credal-ratio">
+      <span class="paper-type"><b>AAAI 2027</b>Main Technical Track</span>
+      <div>
+        <h4 lang="en">One Extra Coordinate for Exact, Certifiable Credal Ratios</h4>
+        <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
+        <p class="venue">AAAI 2027 · Main Technical Track <span class="work-status">Accepted</span></p>
+        <p class="result">How likely is an event given evidence that some models consider impossible? Keeping one extra number, the probability of the evidence, lets us certify an exact bound across the models.</p>
+        <details class="explanation"><summary>Why does one number change the answer?</summary><div>
+          <div><p>In a credal network, several probability distributions can fit the same constraints. A standard scalar test can return zero both at the true upper bound and above it when a distribution assigns zero probability to the evidence.</p><p>We carry the evidence probability through factor elimination. A certificate then proves two claims separately: no admissible model beats the bound, and a model that gives the evidence positive probability attains it.</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <text x="30" y="54" class="" stroke="none" fill="currentColor">candidate bound</text><text x="294" y="54" class="" stroke="none" fill="currentColor">evidence weight</text>
+    <path d="M20 107H470M251 72V145" opacity=".4"/>
+    <text x="42" y="95" class="" stroke="none" fill="currentColor">N + λ(1 − D)</text><text x="346" y="95" class="good" stroke="none" fill="currentColor">D</text>
+    <text x="40" y="136" class="" stroke="none" fill="currentColor">upper bound</text><text x="306" y="136" class="good" stroke="none" fill="currentColor">D > 0</text>
+    <text x="65" y="188" class="" stroke="none" fill="currentColor">No improvement + positive support</text></svg>
+        </div></details>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. One Extra Coordinate for Exact, Certifiable Credal Ratios. AAAI 2027 · Main Technical Track (accepted)">Copy citation</button>
+      </div>
+    </li>
+    <li class="paper" id="work-robust-path">
+      <span class="paper-type"><b>AAAI 2027</b>Main Technical Track</span>
+      <div>
+        <h4 lang="en">Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty</h4>
+        <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
+        <p class="venue">AAAI 2027 · Main Technical Track <span class="work-status">Accepted</span></p>
+        <p class="result">Suppose travel times change after you pick a route. We can verify how much worse your route could be than the fastest one in hindsight. Deciding whether any route meets a given guarantee is NP-complete.</p>
+        <details class="explanation"><summary>How do we check a route?</summary><div>
+          <div><p>For a fixed path with nonnegative interval costs, we reduce the worst-case cost ratio test to a single deterministic shortest-path inequality. An independent checker can verify the certificate in one pass over the edges using exact arithmetic.</p><p>The difficulty changes when the route is unknown. Deciding whether any path meets a given factor is NP-complete even when the optimal cost is positive in every scenario.</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path opacity=".45" stroke-dasharray="4 6" d="M28 110 119 32 232 96 119 168 119 32 338 45 460 110 359 165 232 96 338 45 359 165 119 168 28 110 232 96 460 110"/>
+    <path class="good" stroke-width="5" d="M28 110 119 168 232 96 338 45 460 110"/>
+    <circle cx="28" cy="110" r="7" class="good" stroke-width="3" fill="white"/><circle cx="119" cy="32" r="7" class="" stroke-width="3" fill="white"/><circle cx="232" cy="96" r="7" class="good" stroke-width="3" fill="white"/><circle cx="119" cy="168" r="7" class="good" stroke-width="3" fill="white"/><circle cx="338" cy="45" r="7" class="good" stroke-width="3" fill="white"/><circle cx="460" cy="110" r="7" class="good" stroke-width="3" fill="white"/><circle cx="359" cy="165" r="7" class="" stroke-width="3" fill="white"/>
+    <text x="10" y="84" class="" stroke="none" fill="currentColor">A</text><text x="462" y="84" class="" stroke="none" fill="currentColor">B</text><text x="176" y="201" class="good" stroke="none" fill="currentColor">Chosen path</text></svg>
+        </div></details>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty. AAAI 2027 · Main Technical Track (accepted)">Copy citation</button>
+      </div>
+    </li>
     <li class="paper" id="work-eacl-code-before-curriculum">
-      <span class="paper-type">Findings</span>
+      <span class="paper-type"><b>EACL 2027</b>Findings</span>
       <div>
         <h4 lang="en">Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory</h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
         <p class="venue">EACL 2027 Findings <span class="work-status">Accepted</span></p>
+        <p class="result">A learner that sees only grammatical strings has no counterexample to a grammar that accepts too much. We show how the encoding of a grammar determines whether the learner ever settles on the right language.</p>
+        <details class="explanation"><summary>What changes if the examples stay the same?</summary><div>
+          <div><p>The learner selects the shortest description consistent with everything it has seen. It identifies the target from every complete stream of positive examples exactly when its code prefers the target to every strict superset.</p><p>For strictly local languages of fixed order, switching from a list of allowed patterns to a list of forbidden ones can reverse the outcome on identical examples. With a fixed memory window, it also matters how often relevant patterns recur.</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="244" cy="107" rx="225" ry="98" stroke-dasharray="5 5"/>
+    <ellipse cx="155" cy="107" rx="115" ry="69" fill="#146f7615" class="good"/>
+    <text x="78" y="95" class="good" stroke="none" fill="currentColor">Target language</text><text x="95" y="124" class="good" stroke="none" fill="currentColor">a   ab   abb</text>
+    <text x="289" y="104" class="" stroke="none" fill="currentColor">Also accepts</text><text x="314" y="131" class="" stroke="none" fill="currentColor">ba   bba</text>
+    <text x="166" y="192" class="" stroke="none" fill="currentColor">Larger language</text></svg>
+        </div></details>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory. EACL 2027 Findings (accepted)">Copy citation</button>
       </div>
     </li></ol>
       </section>
       <section class="work-group" id="published" aria-labelledby="published-heading">
-        <div class="work-head"><h3 id="published-heading">Published work</h3><p><span class="contribution-key">† Equal contribution.</span></p></div>
+        <div class="work-head"><h3 id="published-heading">Published work</h3></div>
         <ol class="papers">
     <li class="paper" id="work-watermark">
       <span class="paper-type">IVR</span>
@@ -116,6 +163,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3805553">The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Kisub Kim, Xunzhu Tang</p>
         <p class="venue">FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang. The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191. https://doi.org/10.1145/3803437.3805553">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-spectra">
@@ -124,6 +172,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3807384">SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang</p>
         <p class="venue">FSE Companion 2026 · pp. 1402–1403</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference. FSE Companion 2026 · pp. 1402–1403. https://doi.org/10.1145/3803437.3807384">Copy citation</button>
         <p class="work-note">Uses abstract interpretation to infer behavioral specifications for smart contracts.</p>
         <ul class="resource-links"><li><a href="https://www.ndss-symposium.org/wp-content/uploads/ndss26-poster-21.pdf">Earlier NDSS 2026 poster (PDF)</a></li></ul>
       </div>
@@ -134,6 +183,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3806671">ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang</p>
         <p class="venue">FSE Companion 2026 · pp. 1396–1397</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang. ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code. FSE Companion 2026 · pp. 1396–1397. https://doi.org/10.1145/3803437.3806671">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-wasmcert">
@@ -142,6 +192,8 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3807382">WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang</p>
         <p class="venue">FSE Companion 2026 · pp. 1398–1399</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly. FSE Companion 2026 · pp. 1398–1399. https://doi.org/10.1145/3803437.3807382">Copy citation</button>
+        <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/WasmCert">Code and data</a></li></ul>
       </div>
     </li>
     <li class="paper" id="work-sentryline">
@@ -150,6 +202,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3837729.3839591">SentryLine: Reviewable Capability Traces for CPython Plugin Hosts</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
         <p class="venue">SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. SentryLine: Reviewable Capability Traces for CPython Plugin Hosts. SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243. https://doi.org/10.1145/3837729.3839591">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-patch">
@@ -158,6 +211,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3805552">Who Wrote This Patch? Toward Accountable Automated Program Repair</a></h4>
         <p class="authors">Huaijin Ran<sup class="contribution-mark" aria-label="Equal contribution">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="Equal contribution">†</sup>, Kisub Kim, Xunzhu Tang</p>
         <p class="venue">FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186</p>
+        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang. Who Wrote This Patch? Toward Accountable Automated Program Repair. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186. https://doi.org/10.1145/3803437.3805552">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-eggesture">
@@ -166,6 +220,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3664647.3681392">EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation</a></h4>
         <p class="authors">Yiyong Xiao<sup class="contribution-mark" aria-label="Equal contribution">†</sup>, Kai Shu<sup class="contribution-mark" aria-label="Equal contribution">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="Equal contribution">†</sup>, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao</p>
         <p class="venue">ACM Multimedia 2024 · pp. 6113–6122</p>
+        <button class="cite" hidden data-cite="Yiyong Xiao, Kai Shu, Haoyi Zhang, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao. EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation. ACM Multimedia 2024 · pp. 6113–6122. https://doi.org/10.1145/3664647.3681392">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-msesta">
@@ -174,6 +229,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1016/j.neunet.2026.109361">MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong></p>
         <p class="venue">Neural Networks 205 (2027), Part A · article 109361</p>
+        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction. Neural Networks 205 (2027), Part A · article 109361. https://doi.org/10.1016/j.neunet.2026.109361">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-android-icse">
@@ -182,6 +238,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3774748.3795659">Exploring Large Language Models for Compliance Violation Detection in Android Apps</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong>, Xunzhu Tang</p>
         <p class="venue">ICSE Companion 2026 · pp. 417–418</p>
+        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. Exploring Large Language Models for Compliance Violation Detection in Android Apps. ICSE Companion 2026 · pp. 417–418. https://doi.org/10.1145/3774748.3795659">Copy citation</button>
       </div>
     </li>
     <li class="paper" id="work-racecert">
@@ -190,6 +247,7 @@
         <h4 lang="en"><a href="https://doi.org/10.1145/3795866.3848465">Demo: RaceCert: Exact Certificates for Two-Path Races</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong></p>
         <p class="venue">ACM MobiCom 2026 · pp. 1843–1845</p>
+        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. Demo: RaceCert: Exact Certificates for Two-Path Races. ACM MobiCom 2026 · pp. 1843–1845. https://doi.org/10.1145/3795866.3848465">Copy citation</button>
         <p class="work-note">A research prototype for computing exact certificates for two-path races.</p>
         <ul class="resource-links"><li><a href="https://www.sigmobile.org/mobicom/2026/accepted_demos.html">MobiCom demo listing</a></li></ul>
       </div>
@@ -203,8 +261,9 @@
       <div>
         <h4 lang="en"><a href="https://arxiv.org/abs/2511.00619">GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android</a></h4>
         <p class="authors">Huaijin Ran<sup class="contribution-mark" aria-label="Equal contribution">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="Equal contribution">†</sup>, Xunzhu Tang</p>
-        <p class="venue">arXiv:2511.00619 · 2025 <span class="work-status">Under revision</span></p>
-        <p class="work-note">An annotated Android benchmark for locating GDPR violations and classifying them by provision, with static-analysis and language-model baselines.</p>
+        <p class="venue">arXiv:2511.00619 · 2025 <span class="work-status">In revision</span></p>
+        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android. arXiv:2511.00619 · 2025. https://arxiv.org/abs/2511.00619">Copy citation</button>
+        <p class="work-note">We evaluated 11 methods on 1,951 annotated violations across 23 GDPR articles and 15 Android repositories. The strongest method depended on the task: ReAct for file localization, Qwen2.5-72B for line localization, and Claude Sonnet 4.5 for article-level macro-F1.</p>
         <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/GDPR-Bench-Android">Code and data</a></li><li><a href="#talks">Related talk</a></li></ul>
       </div>
     </li>
@@ -214,6 +273,9 @@
         <h4 lang="en"><a href="https://arxiv.org/abs/2511.00624">Can Large Language Models Detect Real-World Android Software Compliance Violations?</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Xunzhu Tang</p>
         <p class="venue">arXiv:2511.00624 · 2025</p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Can Large Language Models Detect Real-World Android Software Compliance Violations? arXiv:2511.00624 · 2025. https://arxiv.org/abs/2511.00624">Copy citation</button>
+        <p class="work-note">We tested six language models on Android compliance questions under Brazil’s LGPD, Singapore’s PDPA and Canada’s PIPEDA. CompliBench includes data preparation scripts and results for each task.</p>
+        <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/CompliBench/commit/21cad6c41586eb1a02f642c79df0791841631fbd">Code and data</a></li></ul>
       </div>
     </li>
     <li class="paper" id="work-agents-slr">
@@ -221,17 +283,82 @@
       <div>
         <h4 lang="en"><a href="https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">Intelligent Agents for Software Engineering: A Systematic Literature Review</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Xunzhu Tang</p>
-        <p class="venue">ResearchGate · 2025 <span class="work-status">Under revision</span></p>
+        <p class="venue">ResearchGate · 2025 <span class="work-status">In revision</span></p>
+        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Intelligent Agents for Software Engineering: A Systematic Literature Review. ResearchGate · 2025. https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">Copy citation</button>
+        <p class="work-note">We reviewed 215 studies from April 2023 through July 2025. Few evaluated changes spanning an entire repository. The public manuscript includes the study list.</p>
       </div>
     </li></ol>
       </section>
+    </section>
+    <section class="wrap topics">
+      <h2>Research interests</h2>
+      <div><div><h3>Software engineering</h3><p>Automated repair, regression testing and release validation</p></div><div><h3>AI for code and language</h3><p>Code generation, coding agents, evaluation and grammar learning</p></div><div><h3>Security and privacy</h3><p>Code provenance, access control and compliance testing</p></div><div><h3>Systems and architecture</h3><p>API compatibility, crash recovery and cache isolation</p></div><div><h3>Programming languages</h3><p>Semantics, static analysis and checkable certificates</p></div><div><h3>Optimization and statistics</h3><p>Robust optimization, uncertainty quantification and statistical audits</p></div></div>
+    </section>
+    <section class="wrap section" id="experience">
+      <div class="heading"><h2>Research collaborations</h2></div>
+      <article class="entry">
+        <div><span class="time">Aug 2026 – Present</span>
+          <h3>Nanyang Technological University</h3><p class="with">With Yang Liu</p></div>
+        <div><details open><summary>Authorization checks</summary><p>I compared interpretations of access policies with the functions reviewers cited. Across five applications, checking who made a request, what came back and what changed in storage uncovered errors that HTTP status codes missed.</p></details><details><summary>Regression tests</summary><p>A CSV round trip replaced a tab with seven spaces. I helped test two ways of repairing the regression suite. A new input exposed the bug only when the test compared values. A test that counted fields needed a new assertion too.</p></details><details><summary>Crash recovery</summary><p>I wrote a SQLite test that holds a snapshot open while storage is reclaimed. We then interrupted the process to see whether recovery could still choose a state that needed the old data.</p></details>
+          </div>
+      </article>
+      <article class="entry">
+        <div><span class="time">Aug 2026 – Present</span>
+          <h3>Zhejiang University</h3><p class="with">With Ziming Zhao</p></div>
+        <div><details open><summary>API upgrades</summary><p>I implemented a rule that merges two upgrade states only when they allow exactly the same remaining paths. Independent solvers agreed with the planner on all 65,792 queries.</p></details><details><summary>Code provenance</summary><p>Formatting erased 335 of 11,162 detectable signals on one benchmark. We changed how the watermarking method groups operands and recovered all 335 on that benchmark.</p></details><details><summary>Anomaly monitoring</summary><p>We ranked sensors against their peers to separate local faults from network-wide shifts. Calibrating for unreliable peers raised detection power from 42.76% to 60.64% across 405 simulated settings.</p></details>
+          </div>
+      </article>
+      <article class="entry">
+        <div><span class="time">Mar 2026 – Present</span>
+          <h3>Daegu Gyeongbuk Institute of Science and Technology</h3><p class="with">With Kisub Kim</p></div>
+        <div><details open><summary>Watermark evaluation</summary><p>I added a test that distinguishes a failed tool from a valid negative result. In one comparison, reusing only matching test records cut suite executions from 429 to 146 while preserving all 18 rankings.</p></details><details><summary>Execution records</summary><p>We built a checker that traces a detector’s verdict back to the execution behind it. In one experiment, inserting an earlier request changed six verdicts even though the code stayed byte-for-byte identical.</p></details><details><summary>Repair evidence</summary><p>I tested how we reload prior checks. A request to confirm a failure often needs less evidence than a request to reconstruct the full decision. Across 780 requests, we reduced local computations from 39.28 million to 5.31 million without changing a decision.</p></details>
+          </div>
+      </article>
+      <article class="entry" id="collaboration">
+        <div><span class="time">Mar 2026 – Present</span>
+          <h3>AutoTrust AI</h3><p class="with">With Xunzhu (Daniel) Tang</p></div>
+        <div><details open><summary>Decision models</summary><p>I prepared training data, ran training jobs and tuned the JEV and GEV models. JEV-35B scores up to 256 options in one pass. JEV-27B-VL takes text and images together. GEV-26B-Decide can reason further when its first prediction is uncertain.</p></details><details><summary>Python tracing</summary><p>In SpanLife, we checked trace boundaries against independent records of when asynchronous operations actually finished.</p></details><details><summary>Multilingual releases</summary><p>Two unrelated pages can point to each other as translations. We checked links against content IDs. Incremental and full checks agreed across 321 releases.</p></details><details><summary>Web forms</summary><p>We followed input entered before React or Vue took control. In 28 of 172 failing traces, the right value stayed on screen but never reached the server.</p></details><details><summary>Event streams</summary><p>I compared the events clients received when the same stream was split at different points. Deferring parser and decoder changes until event boundaries preserved delivery across 524,288 partitions.</p></details><details><summary>Time zones</summary><p>I added input checks to scheduler tests. Changing the code and the time-zone data separately showed which fixes belonged to each: 84 cases needed only code changes and 12 only data changes.</p></details><details><summary>Retries</summary><p>We traced client requests to individual retry attempts during dependency upgrades. Without the client events, 780 of 1,056 decisions could no longer be explained.</p></details>
+          <div class="models"><a href="https://huggingface.co/autotrust/AutoTrust-Decider-Pro-35B">JEV-35B ↗</a><a href="https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B">JEV-27B-VL ↗</a><a href="https://huggingface.co/autotrust/GEV-26B-Decide">GEV-26B-Decide ↗</a></div></div>
+      </article>
+      <article class="entry">
+        <div><h3>Other work in progress</h3></div>
+        <div><details><summary>Statistical audits</summary><p>How much information do pairwise disagreements discard? I proved that, on a connected comparison graph, saving a single original binary response makes the whole record recoverable.</p></details><details><summary>Program analysis</summary><p>We study which facts must cross a procedure boundary to reuse a vulnerability analysis. An independent checker validated 940 certificates across 120 generated programs.</p></details><details><summary>Telemetry privacy</summary><p>Can a schema change reveal a distinction that a privacy policy protects? We look for a pair of records that exposes the change, then compare compliant repairs.</p></details><details><summary>Traffic prediction</summary><p>For long-range forecasts, we compared nearby sensors with sensors that share similar traffic patterns. In isolation, similarity predicted flow better than distance.</p></details><details><summary>Distributed access control</summary><p>We study how a disconnected service can enforce a revocation deadline. The answer depends on which signers the issuing and revoking groups share, lease durations and clock error.</p></details><details><summary>Private data release</summary><p>When analysts combine reports from multiple sites, we allocate privacy noise using both the queries they run and the sites one person’s data can affect.</p></details></div>
+      </article>
+    </section>
+    <section class="wrap section education" id="education" aria-labelledby="education-heading">
+      <div class="heading"><h2 id="education-heading">Education</h2></div>
+      <div class="education-row">
+        <p class="time">September 2022 – July 2026</p>
+        <div>
+          <h3>University of Liverpool</h3>
+          <p class="degree-name">BEng (Hons) in Data Science and Big Data Technology with Contemporary Entrepreneurialism</p>
+          <p class="honors">First-Class Honours</p>
+          <p class="muted">Completed the programme at Xi’an Jiaotong-Liverpool University (XJTLU) in Suzhou, China. The degree was awarded by the University of Liverpool.</p>
+          <p>Final year project: <a href="https://github.com/Haoyi-Zhang/EditMark/tree/930d745c839c27bb696cb83e2c335617fab8deca">CodeMarkBench ↗</a> · Supervised by Md Maruf Hasan · 81/100</p>
+          <p>I built CodeMarkBench to compare four watermarking methods across five code models and seven task groups. Across 140 runs, programs marked with STONE passed tests most often. Yet only the STONE detector flagged unmarked programs as watermarked.</p>
+        </div>
+      </div>
+      <section class="training" id="short-courses" aria-labelledby="training-heading">
+        <h3 id="training-heading">Short courses</h3>
+        <div>
+          <p class="training-title"><a href="https://www.oxfordml.school/2025-replearning">Oxford Machine Learning Summer School (OxML 2025)</a></p>
+          <p class="venue">AI for Global Goals</p>
+          <ul class="course-list">
+            <li><span lang="en">MLx Representation Learning &amp; Generative AI</span><span class="venue">7–10 August 2025 · In person, Oxford</span></li><li><span lang="en">MLx Generative AI</span><span class="venue">5–7 June 2025 · Online</span></li><li><span lang="en">MLx Fundamentals</span><span class="venue">1–2 and 8–9 May 2025 · Online</span></li>
+          </ul>
+        </div>
+      </section>
+    </section>
+    <section class="wrap section" id="activities">
+      <div class="heading"><h2>Service & recognition</h2></div>
+      <dl><div><dt>WWW 2027</dt><dd>Reviewer, Long Papers Track</dd></div><div><dt><a href="https://www.kaggle.com/haoyizhang22/competitions">Kaggle ↗</a></dt><dd>Bronze medal with Huaijin Ran, LLM – Detect AI Generated Text · 356 of 4,358 teams (2024)</dd></div><div><dt>2023</dt><dd>National Encouragement Scholarship, China</dd></div><div><dt><a href="https://atcoder.jp/users/elioyyds/history">AtCoder ↗</a></dt><dd>2 Dan · peak 2,220 · 17th in ARC 138</dd></div><div><dt><a href="https://codeforces.com/profile/qweasdzx">Codeforces ↗</a></dt><dd>Master · peak 2,113 · 13th in Round 943 (Div. 3)</dd></div><div><dt><a href="https://leetcode.com/u/elioyyds/">LeetCode ↗</a></dt><dd>Guardian · 2,418 · top 0.3%</dd></div><div><dt>2024</dt><dd>Software copyrights: Real-Time Perception and Interaction System for Connected-Vehicle Driving v1.0 and Autonomous Driving Navigation Software for Connected Vehicles v1.0.</dd></div></dl>
       <section class="work-group" id="talks" aria-labelledby="talks-heading">
         <div class="work-head"><h3 id="talks-heading">Research talks</h3></div>
         <article class="paper" id="talk-ranlp">
           <span class="paper-type">RANLP</span>
           <div>
             <h4>Benchmarking automated compliance detection</h4>
-            <p class="venue">Recent Advances in Natural Language Processing (RANLP) · Research presentation</p>
+            <p class="venue">Recent Advances in Natural Language Processing (RANLP) 2025 · Research presentation</p>
             <p class="work-note">I presented work on evaluating automated compliance detection. The related Android benchmark tests whether tools can locate potential GDPR violations in code and identify which provisions apply.</p>
             <ul class="resource-links"><li><a href="#work-gdpr-bench">Related benchmark</a></li></ul>
           </div>
@@ -245,22 +372,19 @@
       <div>
         <h4 lang="en">Way Masks Are Not Isolation: Certifying and Repairing Cache Replacement State</h4>
         <p class="authors"><strong>Haoyi Zhang</strong></p>
-        <p class="venue">IEEE/ACM MICRO 2026 · ACM Student Research Competition <span class="work-status">Abstract accepted</span></p>
+        <p class="venue">IEEE/ACM MICRO 2026 · ACM Student Research Competition <span class="work-status">Undergraduate poster accepted</span></p>
         <p class="work-note">Examines why way masks alone do not isolate cache replacement state, and how to certify and repair that state.</p>
         <ul class="resource-links"><li><a href="https://www.microarch.org/micro59/submit/src.php">Competition details</a></li></ul>
       </div>
     </li></ol>
       </section>
     </section>
-    <section class="section collaboration" id="collaboration" aria-labelledby="collaboration-heading">
-      <div class="section-head"><h2 id="collaboration-heading">Industry collaboration</h2><p>I contributed to open-weight models at AutoTrust AI Lab, including the releases below.</p></div>
-      <ul class="model-list"><li><a href="https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1">AutoTrust-JEV-27B-v1.1 ↗</a></li><li><a href="https://huggingface.co/autotrust/JEV-35B">JEV-35B ↗</a></li><li><a href="https://huggingface.co/autotrust/GEV-26B-Decide">GEV-26B-Decide ↗</a></li></ul>
-    </section>
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="section-head"><h2 id="contact-heading">Contact</h2><p>Find me online or get in touch.</p></div>
-      <div class="profile-links"><a class="primary-link" href="mailto:Haoyi.Zhang22@student.xjtlu.edu.cn">Email</a><a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/Haoyi-Zhang">GitHub</a><a href="https://orcid.org/0009-0009-3693-786X">ORCID</a><a href="https://conf.researchr.org/profile/haoyizhang1">Researchr</a></div>
+    <section class="wrap section" id="contact">
+      <div class="heading"><h2>Contact</h2><a href="#top">Back to top ↑</a></div>
+      <a class="address" href="mailto:hyeliozhang@gmail.com">hyeliozhang@gmail.com <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="profiles"><a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/Haoyi-Zhang">GitHub ↗</a><a href="https://orcid.org/0009-0009-3693-786X">ORCID ↗</a><a href="https://conf.researchr.org/profile/haoyizhang1">Researchr ↗</a><a href="https://www.linkedin.com/in/haoyi-zhang-elio/">LinkedIn ↗</a></div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Haoyi Zhang</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap">© 2026 Haoyi Zhang <span>Updated December 2026</span></footer>
 </body>
 </html>

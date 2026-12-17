@@ -7,6 +7,13 @@ const { publications, accepted, preprints, competitions, resources, shortCourses
 
 for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   const h = fs.readFileSync(path.join(__dirname, file), 'utf8');
+  assert.doesNotMatch(h, /Haoyi-Zhang-CV|Doctoral Application|TOEFL|GRE General|\.pdf" download|landscape\.png/);
+  assert.equal((h.match(/<details[ >]/g)||[]).length,26);
+  assert.equal((h.match(/class="explanation"/g)||[]).length,4);
+  assert.equal((h.match(/data-cite=/g)||[]).length,17);
+  for (const url of [...h.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1])) {
+    if(!url.startsWith('#') && !url.includes(':')) assert.ok(fs.existsSync(path.join(__dirname,url)),url);
+  }
   const row = (id) => h.split('id="work-' + id + '"')[1].split('</li>')[0];
   const section = (id) => h.split('id="' + id + '"')[1].split('</section>')[0];
   for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) {
@@ -16,7 +23,14 @@ for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   for (const [id,,,, url] of preprints) assert.ok(row(id).includes(url));
   assert.equal((section('published').match(/class="paper"/g) || []).length, publications.length);
   assert.equal((section('accepted').match(/class="paper"/g) || []).length, accepted.length);
-  const [eaclId, eaclTitle] = accepted[0];
+  for (const [id,title,,venue] of accepted) {
+    for(const sentence of require('./papers.cjs')[id][lang]) assert.ok(row(id).includes(sentence));
+    assert.ok(section('accepted').includes(title) && row(id).includes(venue));
+    assert.ok(!section('published').includes(title) && row(id).includes(copy[lang].status.accepted));
+  }
+  assert.doesNotMatch(h,/undefined|NaN|\[object Object\]|drive\.google\.com/);
+  assert.equal(new Set([...h.matchAll(/ id="([^"]+)"/g)].map(x=>x[1])).size,[...h.matchAll(/ id="/g)].length);
+  const [eaclId, eaclTitle] = accepted.find(x=>x[0]==='eacl-code-before-curriculum');
   assert.ok(section('accepted').includes(eaclTitle));
   assert.ok(!section('published').includes(eaclTitle));
   assert.match(row(eaclId), /<strong>Haoyi Zhang<\/strong>, Huaijin Ran/);
