@@ -2,7 +2,7 @@
 
 This repository serves a bilingual static homepage through GitHub Pages. Edit
 `content.cjs` for public references, `research.cjs` for project summaries, and
-`papers.cjs` for research notes. `graphics.cjs` generates diagrams and the cover illustration. Styles and progressive enhancements are in
+`papers.cjs` for research notes. `graphics.cjs` generates the four paper diagrams; `paths.svg` is decorative. Styles and progressive enhancements are in
 `portfolio.css` and `portfolio.js`.
 Regenerate the HTML with:
 
@@ -11,7 +11,7 @@ node build-homepage.cjs
 node test-homepage.cjs
 ```
 
-The generated English and Chinese pages work without client-side JavaScript.
+The English and Chinese pages show selected papers first. Searching includes the full bibliography. With JavaScript disabled, all works and the navigation remain visible.
 The homepage does not distribute a copy of the application CV.
 Only public-profile material belongs in this repository.
 Keep published citations, public manuscripts, research talks, and SRC decisions

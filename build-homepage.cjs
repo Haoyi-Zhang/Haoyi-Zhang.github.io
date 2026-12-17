@@ -18,14 +18,6 @@ const labelProfiles = [
   ['ORCID', links.orcid],
   ['Researchr', links.conference], ['LinkedIn', links.linkedin],
 ];
-const sections = ['about','news','research','publications','education','contact'];
-const news = [
-  ['2026', 'Four first-author papers accepted for ICSE 2027 SEIP, AAAI 2027 Main Technical Track, and EACL 2027 Findings.', '四篇第一作者论文获 ICSE 2027 SEIP、AAAI 2027 Main Technical Track 和 EACL 2027 Findings 录用。'],
-  ['2026', 'Completed a BEng (Hons) in Data Science and Big Data Technology with First-Class Honours.', '完成数据科学与大数据技术工学学士课程，获一等荣誉学位。'],
-  ['2025', 'Presented research on automated compliance detection at RANLP 2025.', '在 RANLP 2025 报告自动化合规检测研究。'],
-  ['2024', 'Co-authored EGGesture, published in ACM Multimedia 2024.', '合作论文 EGGesture 发表于 ACM Multimedia 2024。'],
-];
-
 const records = new Map([...publications, ...accepted, ...preprints, ...competitions].map(row => [row[0], row]));
 if (records.size !== publications.length + accepted.length + preprints.length + competitions.length) {
   throw new Error('Duplicate research output ID');
@@ -46,26 +38,35 @@ function workRow(row, words, source = 'publication') {
   }).join(', ');
   const titleMarkup = source === 'competition' || !ref ? e(title) : anchor(source === 'publication' ? 'https://doi.org/' + ref : ref, title);
   const related = [
+    ...(source === 'publication' ? [['DOI ↗', 'https://doi.org/' + ref]] : []),
+    ...(source === 'public' ? [[ref.includes('arxiv.org')?'arXiv ↗':'ResearchGate ↗',ref]] : []),
     ...(source === 'competition' ? [[words.competitionLink, ref]] : []),
     ...(resources[id] || []).map(([key, url]) => [words.resource[key], url]),
   ];
   const zh = words===copy.zh;
   const feature = notes[id]?.[zh?'zh':'en'];
-  const idx = accepted.findIndex(item=>item[0]===id);
+  const venueParts = venue.split(' · ');
+  const cite = names.join(', ') + '. ' + title + (title.endsWith('?') ? ' ' : '. ') + venue +
+    (source==='accepted' ? ' (accepted)' : source==='publication' ? '. https://doi.org/'+ref : '. '+ref);
+  const shortVenue = venue.replace('Software Engineering in Practice (SEIP)','SEIP').replace('Main Technical Track','Main Track');
+  const metadata = feature
+    ? `<span class="venue-full">${e(venue)}</span><span class="venue-short" title="${e(venue)}">${e(shortVenue)}</span>`
+    : e(venueParts.slice(1).join(' · '));
+  const format = feature ? '' : `<div class="paper-type"><b>${e(venueParts[0])}</b>${e(words.label[kind])}</div>`;
   return `
     <li class="paper" id="work-${id}">
-      <span class="paper-type">${feature?`<b>${venue.split(' · ')[0].replace(' Findings','')}</b>${['SEIP','Main Technical Track','Main Technical Track','Findings'][idx]}`:e(words.label[kind])}</span>
-      <div>
+      ${feature ? figure(id,zh) : format}
+      <div class="paper-body">
+        ${metadata ? `<p class="venue">${metadata}${status ? ' <span class="work-status">' + e(words.status[status]) + '</span>' : ''}</p>` : ''}
         <h4 lang="en">${titleMarkup}</h4>
         <p class="authors">${byline}</p>
-        <p class="venue">${e(venue)}${status ? ' <span class="work-status">' + e(words.status[status]) + '</span>' : ''}</p>
-        ${feature ? `<p class="result">${e(feature[0])}</p>
-        <details class="explanation"><summary>${e(feature[1])}</summary><div>
-          <div><p>${e(feature[2])}</p><p>${e(feature[3])}</p></div>${figure(idx,zh)}
-        </div></details>` : ''}
-        ${source!=='competition'?`<button class="cite" hidden data-cite="${e(names.join(', ')+'. '+title+(title.endsWith('?')?' ':'. ')+venue+(source==='accepted'?' (accepted)':source==='publication'?'. https://doi.org/'+ref:'. '+ref))}">${words===copy.en?'Copy citation':'复制引用'}</button>`:''}
+        ${feature ? `<p class="result">${e(feature[0])}</p>` : ''}
         ${words.notes[id] ? '<p class="work-note">' + e(words.notes[id]) + '</p>' : ''}
-        ${related.length ? '<ul class="resource-links">' + related.map(([label,url]) => '<li>' + anchor(url,label) + '</li>').join('') + '</ul>' : ''}
+        <div class="actions">
+          ${feature ? `<details class="explanation"><summary>${e(feature[1])}</summary><p>${e(feature[2])}</p><p>${e(feature[3])}</p></details>` : ''}
+          ${related.length ? '<ul class="resource-links">' + related.map(([label,url]) => '<li>' + anchor(url,label) + '</li>').join('') + '</ul>' : ''}
+          ${source!=='competition' ? `<button class="cite" hidden data-cite="${e(cite)}" aria-live="polite">${zh?'复制引用':'Copy citation'}</button>` : ''}
+        </div>
       </div>
     </li>`;
 }
@@ -85,7 +86,7 @@ function page(lang) {
   <meta name="author" content="Haoyi Zhang">
   <meta property="og:title" content="${e(title)}">
   <meta property="og:description" content="${e(w.intro)}">
-  <script src="portfolio.js" defer></script>
+  <script src="portfolio.js?v=20261217" defer></script>
   <link rel="alternate" hreflang="x-default" href="${origin}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="${canonical}">
@@ -96,86 +97,60 @@ function page(lang) {
   <link rel="alternate" hreflang="en" href="${origin}">
   <link rel="alternate" hreflang="zh-Hans" href="${origin}zh.html">
   <link rel="icon" href="monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=20261217">
 </head>
 <body id="top">
   <a class="skip-link" href="#content">${e(w.skip)}</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""><span class="brand-name">Haoyi Zhang<small>${zh?'研究者主页':'Research notes'}</small></span></a>
-      <nav aria-label="${zh?'主导航':'Main navigation'}">${sections.map((id,i)=>anchor('#'+id,w.nav[i])).join('')}</nav>
+      <a class="brand" href="#about" aria-label="Haoyi Zhang"><img src="monogram.svg" width="44" height="30" alt=""></a>
+      <nav id="nav" aria-label="${zh?'主导航':'Main navigation'}">${Object.entries(w.nav).map(([id,name])=>anchor('#'+id,name)).join('')}</nav>
       <a class="lang" href="${zh?'index':'zh'}.html" hreflang="${zh?'en':'zh-Hans'}" lang="${zh?'en':'zh-Hans'}">${icon('globe')}${zh?'English':'中文'}</a>
+      <button class="menu" aria-expanded="false" aria-controls="nav" hidden>${zh?'目录':'Menu'} <span></span></button>
     </div>
   </header>
   <main id="content">
     <section class="wrap hero" id="about" aria-labelledby="name">
-      <div class="bio">
-        <p class="kicker">${w.tagline}</p>
-        <h1 id="name">${w.name}</h1>
+      <div>
+        <h1 id="name">${w.name} <span lang="${zh?'en':'zh-Hans'}">${zh?copy.en.name:copy.zh.name}</span></h1>
         <p class="intro">${w.intro}</p>
-        <p class="degree">${zh?'我在西交利物浦大学完成本科课程，获利物浦大学一等荣誉工学学士学位。':'I earned a first-class BEng from the University of Liverpool through Xi’an Jiaotong-Liverpool University.'}</p>
+        <p class="degree">${zh?'我在西交利物浦大学完成本科课程，获利物浦大学一等荣誉工学学士学位。':'I studied at Xi’an Jiaotong-Liverpool University and earned a first-class BEng from the University of Liverpool.'}</p>
         <div class="profiles">
-          <a class="primary" href="mailto:${links.email}">${icon('email')}${zh?'联系我':'Email me'}</a>
+          <a href="mailto:${links.email}">${icon('email')}${zh?'邮箱':'Email'}</a>
           <a href="${links.scholar}">${icon('scholar')}Google Scholar</a>
           <a href="${links.github}">${icon('github')}GitHub</a>
           <a href="${links.orcid}">ORCID ${icon('out')}</a>
         </div>
-        <div class="hero-facts" aria-label="${zh?'学术概览':'Academic snapshot'}">
-          <div><strong>4</strong><span>${zh?'第一作者录用论文':'first-author papers accepted'}</span></div>
-          <div><strong>10</strong><span>${zh?'已发表作品':'published works'}</span></div>
-          <div><strong>3</strong><span>${zh?'公开稿件':'public manuscripts'}</span></div>
-        </div>
       </div>
-      <aside class="profile-card">
-        <p class="profile-label">${zh?'研究概览':'Research at a glance'}</p>
-        <ul>
-          <li>${zh?'软件工程与可靠性':'Software engineering & reliability'}</li>
-          <li>${zh?'程序分析与软件安全':'Program analysis & software security'}</li>
-          <li>${zh?'鲁棒算法与可验证证明':'Robust algorithms & certifiable proofs'}</li>
-          <li>${zh?'代码智能与评测':'AI for code & evaluation'}</li>
-        </ul>
-        <div class="profile-rule"></div>
-        <p class="profile-label">${zh?'教育经历':'Education'}</p>
-        <p class="profile-value">${zh?'利物浦大学一等荣誉工学学士':'First-Class BEng (Hons)'}</p>
-        <p class="profile-muted">${zh?'西交利物浦大学完成课程':'University of Liverpool · XJTLU'}</p>
-      </aside>
-    </section>
-    <section class="wrap news" id="news" aria-labelledby="news-heading">
-      <div class="section-kicker"><h2 id="news-heading">${zh?'最新消息':'News'}</h2><span>${zh?'按时间倒序':'Recent updates'}</span></div>
-      <ol class="news-list">${news.map(([date,en,cn])=>'<li><time>'+e(date)+'</time><p>'+e(zh?cn:en)+'</p></li>').join('')}</ol>
-    </section>
-    <section class="wrap highlights" id="research">
-      <div class="heading"><h2>${zh?'研究':'Research'}</h2><span>${zh?'四个正在推进的问题':'Four questions I am pursuing'}</span></div>
-      <p class="research-lead">${zh?'我的研究围绕一个共同目标展开：让软件系统、算法结论和代码智能的结果更容易被检查、复现和信任。下面四项工作分别从运行时观测、概率推断、鲁棒优化和语言学习切入。':'Across my work, I ask how software systems, algorithmic conclusions, and code intelligence can become easier to inspect, reproduce, and trust. These four projects approach that goal through runtime observation, probabilistic inference, robust optimization, and language learning.'}</p>
-      <div class="index">${accepted.map(([id],i)=>`
-        <a href="#work-${id}">
-          <span>${['ICSE · SEIP','AAAI · Main Track','AAAI · Main Track','EACL · Findings'][i]}${icon('arrow')}</span>
-          <strong>${zh?['异步追踪的计时边界','条件概率的精确上界','不确定成本下的路径验证','从正例学习语法'][i]:['Tracing async Python','Certifying credal ratios','Checking a chosen path','Learning from positive data'][i]}</strong>
-        </a>`).join('')}
-      </div>
+      <img class="landmark" src="paths.svg" width="640" height="375" alt="">
     </section>
     <section class="wrap section" id="publications">
-      <div class="heading"><h2>${w.nav[3]}</h2><span class="contribution-key">† ${w.contribution}</span></div>
-      <div class="filters" hidden>
-        ${[['all',zh?'全部':'All',accepted.length+publications.length+preprints.length],['accepted',zh?'已录用':'Accepted',accepted.length],['published',zh?'已发表':'Published',publications.length],['preprints',zh?'公开稿件':'Preprints',preprints.length]].map(([id,text,n])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${text} <small>${n}</small></button>`).join('')}
-        <label>${icon('search')}<input type="search" aria-label="${zh?'搜索论文':'Search papers'}" placeholder="${zh?'标题、作者、会议':'Title, author, venue'}"></label>
+      <div class="heading pub-heading">
+        <h2>${w.nav.publications}</h2>
+        <div class="filters" hidden>
+          ${[['accepted',zh?'精选':'Selected'],['all',zh?'全部':'All work'],['published',zh?'已发表':'Published'],['preprints',zh?'公开稿':'Manuscripts']].map(([id,text])=>`<button data-filter="${id}" aria-pressed="${id==='accepted'}">${text}</button>`).join('')}
+          <label>${icon('search')}<input type="search" aria-label="${zh?'按标题、作者或会议搜索全部成果':'Search all titles, authors and venues'}" placeholder="${zh?'搜索全部论文':'Search all work'}"></label>
+        </div>
       </div>
       <p class="match-count" aria-live="polite"></p>
       <p role="status" id="no-results" hidden>${zh?'没有匹配的论文，请更换关键词或分类。':'No matching papers. Try a different keyword or category.'}</p>
+      <div id="news"></div>
       <section class="work-group" id="accepted" aria-labelledby="accepted-heading">
-        <div class="work-head"><h3 id="accepted-heading">${e(w.accepted)}</h3></div>
+        <h3 class="sr-only" id="accepted-heading">${e(w.accepted)}</h3>
         <ol class="papers">${accepted.map(row => workRow(row,w,'accepted')).join('')}</ol>
       </section>
+      <p class="contribution-key">† ${w.contribution}</p>
       <section class="work-group" id="published" aria-labelledby="published-heading">
         <div class="work-head"><h3 id="published-heading">${e(w.published)}</h3></div>
         <ol class="papers">${publications.map(row => workRow(row,w)).join('')}</ol>
       </section>
       <section class="work-group" id="preprints" aria-labelledby="preprints-heading">
-        <div class="work-head"><h3 id="preprints-heading">${e(w.preprints)}</h3><p>${e(w.preprintIntro)}</p></div>
+        <div class="work-head"><h3 id="preprints-heading">${e(w.preprints)}</h3></div>
         <ol class="papers">${preprints.map(row => workRow(row,w,'public')).join('')}</ol>
       </section>
+      <button hidden class="show-all">${zh?'查看全部研究成果':'View all research outputs'} ${icon('out')}</button>
     </section>
-    <section class="wrap topics">
+    <section class="wrap section topics" id="research">
       <h2>${zh?'研究方向':'Research interests'}</h2>
       <div>${interests.map(a=>`<div><h3>${a[+zh]}</h3><p>${a[2+Number(zh)]}</p></div>`).join('')}</div>
     </section>
@@ -238,7 +213,7 @@ function page(lang) {
       </section>
     </section>
     <section class="wrap section" id="contact">
-      <div class="heading"><h2>${w.nav[5]}</h2>${anchor('#top',w.back+' ↑')}</div>
+      <div class="heading"><h2>${w.nav.contact}</h2>${anchor('#top',w.back+' ↑')}</div>
       <a class="address" href="mailto:${links.email}">${links.email} ${icon('out')}</a>
       <div class="profiles">${labelProfiles.map(([name,url])=>anchor(url,name+' ↗')).join('')}</div>
     </section>
@@ -254,7 +229,7 @@ fs.writeFileSync(path.join(__dirname,'zh.html'), page('zh'));
 fs.writeFileSync(path.join(__dirname,'404.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Page not found · Haoyi Zhang</title>
-<link rel="stylesheet" href="/portfolio.css"></head>
+<link rel="stylesheet" href="/portfolio.css?v=20261217"></head>
 <body><main class="wrap not-found"><p class="eyebrow">404</p><h1>Page not found</h1>
 <p>This address does not point to a page on the site.</p><p><a href="/">Go to the homepage</a> · <a href="/zh.html" lang="zh-Hans">返回中文主页</a></p></main></body></html>
 `);

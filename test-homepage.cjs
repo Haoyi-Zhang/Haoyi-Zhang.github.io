@@ -9,10 +9,13 @@ for (const [file, lang] of [['index.html', 'en'], ['zh.html', 'zh']]) {
   const h = fs.readFileSync(path.join(__dirname, file), 'utf8');
   assert.doesNotMatch(h, /Haoyi-Zhang-CV|Doctoral Application|TOEFL|GRE General|\.pdf" download|landscape\.png/);
   assert.equal((h.match(/<details[ >]/g)||[]).length,26);
+  assert.equal((h.match(/class="figure"/g)||[]).length,accepted.length);
+  assert.ok(h.indexOf('id="work-spanlife"')<h.indexOf('id="research"'));
+  assert.doesNotMatch(h,/hero-facts|profile-card|research-lead/);
   assert.equal((h.match(/class="explanation"/g)||[]).length,4);
   assert.equal((h.match(/data-cite=/g)||[]).length,17);
   for (const url of [...h.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1])) {
-    if(!url.startsWith('#') && !url.includes(':')) assert.ok(fs.existsSync(path.join(__dirname,url)),url);
+    if(!url.startsWith('#') && !url.includes(':')) assert.ok(fs.existsSync(path.join(__dirname,url.split('?')[0])),url);
   }
   const row = (id) => h.split('id="work-' + id + '"')[1].split('</li>')[0];
   const section = (id) => h.split('id="' + id + '"')[1].split('</section>')[0];

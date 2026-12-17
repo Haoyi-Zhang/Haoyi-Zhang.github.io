@@ -19,37 +19,80 @@ for (const button of document.querySelectorAll('.cite')) {
     }
   });
 }
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
+menu.hidden = false;
+nav.parentElement.classList.add('has-menu');
+function toggleNav(open) {
+  menu.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('open',open);
+}
+menu.addEventListener('click',()=>toggleNav(!nav.classList.contains('open')));
+document.addEventListener('click',event=>{
+  if (!menu.contains(event.target)) toggleNav(false);
+});
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && nav.classList.contains('open')) {
+    toggleNav(false);
+    menu.focus();
+  }
+});
 const filters = document.querySelector('.filters');
 const search = filters.querySelector('input');
 const groups = [...document.querySelectorAll('#publications .work-group')];
 const buttons = [...filters.querySelectorAll('button')];
-let category = 'all';
+const all = document.querySelector('.show-all');
+const total = document.querySelectorAll('#publications .paper').length;
+all.firstChild.textContent = zh ? '查看全部 '+total+' 项研究成果 ' : 'View all '+total+' works ';
+const params = new URLSearchParams(location.search);
+let category = buttons.find(b=>b.dataset.filter===params.get('category'))?.dataset.filter || 'accepted';
+search.value=params.get('q')||'';
+const rows = new Map(groups.map(g=>[g,[...g.querySelectorAll('.paper')].map(row=>({
+  row, text: [row.textContent,row.querySelector('.cite').dataset.cite].join(' ').toLowerCase()
+}))]));
 function update() {
-  const terms = search.value.trim().toLowerCase().split(/\s+/);
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===category));
+  let found=0, equal=false;
   for (const group of groups) {
-    let count = 0;
-    for (const row of group.querySelectorAll('.paper')) {
-      const text = row.textContent.toLowerCase();
-      row.hidden = !terms.every(term=>text.includes(term));
-      if (!row.hidden) count++;
+    let count=0;
+    for (const {row,text} of rows.get(group)) {
+      row.hidden = (category!=='all' && category!==group.id) || !terms.every(t=>text.includes(t));
+      if (!row.hidden) {
+        count++;
+        if (row.querySelector('.contribution-mark')) equal=true;
+      }
     }
-    group.hidden = !count || (category!=='all' && group.id!==category);
+    group.hidden = !count;
+    found+=count;
   }
-  const n = groups.reduce((sum,g)=>sum+(g.hidden?0:g.querySelectorAll('.paper:not([hidden])').length),0);
-  document.querySelector('.match-count').textContent=search.value && n ? (zh?'找到 '+n+' 项':n+' result'+(n===1?'':'s')):'';
-  document.querySelector('#no-results').hidden = groups.some(group=>!group.hidden);
+  document.querySelector('.contribution-key').hidden = !equal;
+  all.hidden = category!=='accepted' || !!search.value;
+  document.querySelector('.match-count').textContent=search.value && found ? (zh?'找到 '+found+' 项':found+' result'+(found===1?'':'s')):'';
+  document.querySelector('#no-results').hidden = !!found;
 }
 filters.hidden = false;
-search.addEventListener('input',update);
+search.addEventListener('input',()=>{
+  category = 'all';
+  update();
+});
 buttons.forEach(b=>b.addEventListener('click',()=>{
   category=b.dataset.filter;
   update();
 }));
+all.addEventListener('click',()=>{
+  category='all';
+  update();
+  const section=document.querySelector('#published');
+  section.tabIndex=-1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView();
+});
 function reveal(hash) {
   const target = document.getElementById(hash.slice(1));
-  if (target?.closest('#publications') && (target.closest('[hidden]') || target.id==='publications')) {
-    category='all';
+  if (!target?.closest('#publications')) return;
+  if (target.id==='news' || target.closest('[hidden]')) {
+    category=target.id==='news'?'accepted':'all';
     search.value='';
     update();
     target.scrollIntoView();
@@ -61,10 +104,10 @@ document.addEventListener('click',event=>{
 });
 window.addEventListener('hashchange',()=>reveal(location.hash));
 document.querySelector('.lang').addEventListener('click',event=>{
-  const filtering = category!=='all'||search.value.trim();
+  const filtering = category!=='accepted'||search.value.trim();
   const target = document.getElementById(location.hash.slice(1));
   const atPaper = target?.matches('.paper') && !target.closest('[hidden]');
-  event.currentTarget.hash = filtering && !atPaper ? '#publications' : location.hash;
+  event.currentTarget.hash = filtering && !atPaper && (!target || target.closest('#publications')) ? '#publications' : location.hash;
   const params = new URLSearchParams();
   if (filtering) {
     params.set('category',category);
@@ -73,9 +116,6 @@ document.querySelector('.lang').addEventListener('click',event=>{
   if (atPaper && target.querySelector('details[open]')) params.set('expand','1');
   event.currentTarget.search=params.toString();
 });
-const params=new URLSearchParams(location.search);
-if(buttons.some(b=>b.dataset.filter===params.get('category'))) category=params.get('category');
-search.value=params.get('q')||'';
 update();
 if(location.hash!=='#publications') reveal(location.hash);
 if(params.get('expand')==='1') {

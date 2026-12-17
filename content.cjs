@@ -82,9 +82,8 @@ module.exports = {
   copy: {
     en: {
       name: 'Haoyi Zhang',
-      tagline: 'Software engineering & algorithms',
-      intro: 'I study how to check what software actually does. I build tools to test Python services and trace the origins of generated code. I also design certificates that let others verify a result without repeating the search that produced it.',
-      nav: ['About','News','Research','Publications','Education','Contact'],
+      intro: 'I study software reliability and algorithms. I check what program traces miss and design certificates that let others verify a result without repeating the search.',
+      nav: {publications:'Publications',research:'Research',education:'Education',activities:'Service',contact:'Contact'},
       degree: 'BEng (Hons) in Data Science and Big Data Technology with Contemporary Entrepreneurialism',
       honors: 'First-Class Honours',
       liverpool: 'University of Liverpool',
@@ -121,9 +120,8 @@ module.exports = {
     },
     zh: {
       name: '张郝伊',
-      tagline: '软件工程与算法',
-      intro: '我研究怎样验证软件的实际行为。我开发工具，检查 Python 服务的计时是否准确，追溯生成代码的来源。我也研究如何设计证明，让别人无需重复整个求解过程就能独立核验结果。',
-      nav: ['关于我','消息','研究','论文','教育','联系'],
+      intro: '我研究软件可靠性与算法。我用独立的观测找出程序追踪遗漏的操作，也设计让他人无需重新求解就能核验结果的证书。',
+      nav: {publications:'论文',research:'研究',education:'教育',activities:'服务与荣誉',contact:'联系'},
       degree: '数据科学与大数据技术（含当代创业学），工学学士（荣誉）',
       honors: '一等荣誉学位',
       liverpool: '利物浦大学',

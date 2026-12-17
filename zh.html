@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张郝伊 · 学术主页</title>
-  <meta name="description" content="我研究怎样验证软件的实际行为。我开发工具，检查 Python 服务的计时是否准确，追溯生成代码的来源。我也研究如何设计证明，让别人无需重复整个求解过程就能独立核验结果。">
+  <meta name="description" content="我研究软件可靠性与算法。我用独立的观测找出程序追踪遗漏的操作，也设计让他人无需重新求解就能核验结果的证书。">
   <meta name="author" content="Haoyi Zhang">
   <meta property="og:title" content="张郝伊 · 学术主页">
-  <meta property="og:description" content="我研究怎样验证软件的实际行为。我开发工具，检查 Python 服务的计时是否准确，追溯生成代码的来源。我也研究如何设计证明，让别人无需重复整个求解过程就能独立核验结果。">
-  <script src="portfolio.js" defer></script>
+  <meta property="og:description" content="我研究软件可靠性与算法。我用独立的观测找出程序追踪遗漏的操作，也设计让他人无需重新求解就能核验结果的证书。">
+  <script src="portfolio.js?v=20261217" defer></script>
   <link rel="alternate" hreflang="x-default" href="https://haoyi-zhang.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://haoyi-zhang.github.io/zh.html">
@@ -19,300 +19,293 @@
   <link rel="alternate" hreflang="en" href="https://haoyi-zhang.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://haoyi-zhang.github.io/zh.html">
   <link rel="icon" href="monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=20261217">
 </head>
 <body id="top">
   <a class="skip-link" href="#content">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Haoyi Zhang"><img src="monogram.svg" width="48" height="35" alt=""><span class="brand-name">Haoyi Zhang<small>研究者主页</small></span></a>
-      <nav aria-label="主导航"><a href="#about">关于我</a><a href="#news">消息</a><a href="#research">研究</a><a href="#publications">论文</a><a href="#education">教育</a><a href="#contact">联系</a></nav>
+      <a class="brand" href="#about" aria-label="Haoyi Zhang"><img src="monogram.svg" width="44" height="30" alt=""></a>
+      <nav id="nav" aria-label="主导航"><a href="#publications">论文</a><a href="#research">研究</a><a href="#education">教育</a><a href="#activities">服务与荣誉</a><a href="#contact">联系</a></nav>
       <a class="lang" href="index.html" hreflang="en" lang="en"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></svg>English</a>
+      <button class="menu" aria-expanded="false" aria-controls="nav" hidden>目录 <span></span></button>
     </div>
   </header>
   <main id="content">
     <section class="wrap hero" id="about" aria-labelledby="name">
-      <div class="bio">
-        <p class="kicker">软件工程与算法</p>
-        <h1 id="name">张郝伊</h1>
-        <p class="intro">我研究怎样验证软件的实际行为。我开发工具，检查 Python 服务的计时是否准确，追溯生成代码的来源。我也研究如何设计证明，让别人无需重复整个求解过程就能独立核验结果。</p>
+      <div>
+        <h1 id="name">张郝伊 <span lang="en">Haoyi Zhang</span></h1>
+        <p class="intro">我研究软件可靠性与算法。我用独立的观测找出程序追踪遗漏的操作，也设计让他人无需重新求解就能核验结果的证书。</p>
         <p class="degree">我在西交利物浦大学完成本科课程，获利物浦大学一等荣誉工学学士学位。</p>
         <div class="profiles">
-          <a class="primary" href="mailto:hyeliozhang@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></svg>联系我</a>
+          <a href="mailto:hyeliozhang@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></svg>邮箱</a>
           <a href="https://scholar.google.com/citations?user=7-zJFCcAAAAJ&hl=en"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-6 11 6-11 6zM5 12v5q7 6 14 0v-5M22 10v7"/></svg>Google Scholar</a>
           <a href="https://github.com/Haoyi-Zhang"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-3m12 7v-3q0-2-1-2.6c4-.6 7-2 7-7 0-1.6-.7-3-2-4q.6-2-.1-3.4-2 .1-4 1.6a13 13 0 0 0-6 0Q7 2 5 2q-.6 1.5 0 3.4-2 1.7-2 4c0 5 3 6.4 7 7Q9 17 9 19"/></svg>GitHub</a>
           <a href="https://orcid.org/0009-0009-3693-786X">ORCID <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
-        <div class="hero-facts" aria-label="学术概览">
-          <div><strong>4</strong><span>第一作者录用论文</span></div>
-          <div><strong>10</strong><span>已发表作品</span></div>
-          <div><strong>3</strong><span>公开稿件</span></div>
-        </div>
       </div>
-      <aside class="profile-card">
-        <p class="profile-label">研究概览</p>
-        <ul>
-          <li>软件工程与可靠性</li>
-          <li>程序分析与软件安全</li>
-          <li>鲁棒算法与可验证证明</li>
-          <li>代码智能与评测</li>
-        </ul>
-        <div class="profile-rule"></div>
-        <p class="profile-label">教育经历</p>
-        <p class="profile-value">利物浦大学一等荣誉工学学士</p>
-        <p class="profile-muted">西交利物浦大学完成课程</p>
-      </aside>
-    </section>
-    <section class="wrap news" id="news" aria-labelledby="news-heading">
-      <div class="section-kicker"><h2 id="news-heading">最新消息</h2><span>按时间倒序</span></div>
-      <ol class="news-list"><li><time>2026</time><p>四篇第一作者论文获 ICSE 2027 SEIP、AAAI 2027 Main Technical Track 和 EACL 2027 Findings 录用。</p></li><li><time>2026</time><p>完成数据科学与大数据技术工学学士课程，获一等荣誉学位。</p></li><li><time>2025</time><p>在 RANLP 2025 报告自动化合规检测研究。</p></li><li><time>2024</time><p>合作论文 EGGesture 发表于 ACM Multimedia 2024。</p></li></ol>
-    </section>
-    <section class="wrap highlights" id="research">
-      <div class="heading"><h2>研究</h2><span>四个正在推进的问题</span></div>
-      <p class="research-lead">我的研究围绕一个共同目标展开：让软件系统、算法结论和代码智能的结果更容易被检查、复现和信任。下面四项工作分别从运行时观测、概率推断、鲁棒优化和语言学习切入。</p>
-      <div class="index">
-        <a href="#work-spanlife">
-          <span>ICSE · SEIP<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-          <strong>异步追踪的计时边界</strong>
-        </a>
-        <a href="#work-credal-ratio">
-          <span>AAAI · Main Track<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-          <strong>条件概率的精确上界</strong>
-        </a>
-        <a href="#work-robust-path">
-          <span>AAAI · Main Track<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-          <strong>不确定成本下的路径验证</strong>
-        </a>
-        <a href="#work-eacl-code-before-curriculum">
-          <span>EACL · Findings<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-          <strong>从正例学习语法</strong>
-        </a>
-      </div>
+      <img class="landmark" src="paths.svg" width="640" height="375" alt="">
     </section>
     <section class="wrap section" id="publications">
-      <div class="heading"><h2>论文</h2><span class="contribution-key">† 同等贡献（共同第一作者）</span></div>
-      <div class="filters" hidden>
-        <button data-filter="all" aria-pressed="true">全部 <small>17</small></button><button data-filter="accepted" aria-pressed="false">已录用 <small>4</small></button><button data-filter="published" aria-pressed="false">已发表 <small>10</small></button><button data-filter="preprints" aria-pressed="false">公开稿件 <small>3</small></button>
-        <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="搜索论文" placeholder="标题、作者、会议"></label>
+      <div class="heading pub-heading">
+        <h2>论文</h2>
+        <div class="filters" hidden>
+          <button data-filter="accepted" aria-pressed="true">精选</button><button data-filter="all" aria-pressed="false">全部</button><button data-filter="published" aria-pressed="false">已发表</button><button data-filter="preprints" aria-pressed="false">公开稿</button>
+          <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="按标题、作者或会议搜索全部成果" placeholder="搜索全部论文"></label>
+        </div>
       </div>
       <p class="match-count" aria-live="polite"></p>
       <p role="status" id="no-results" hidden>没有匹配的论文，请更换关键词或分类。</p>
+      <div id="news"></div>
       <section class="work-group" id="accepted" aria-labelledby="accepted-heading">
-        <div class="work-head"><h3 id="accepted-heading">已录用论文</h3></div>
+        <h3 class="sr-only" id="accepted-heading">已录用论文</h3>
         <ol class="papers">
     <li class="paper" id="work-spanlife">
-      <span class="paper-type"><b>ICSE 2027</b>SEIP</span>
-      <div>
+      <svg class="figure" viewBox="0 0 212 136" role="img" aria-label="修复前，清理工作超出了追踪区间；修复后，追踪覆盖了清理。" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#c4d0cf" stroke-dasharray="2 4" d="M20 21v97M132 21v97M189 21v97"/>
+    <path stroke="#bf4b24" fill="#f8ddca" d="M132 39h57v14h-57z" stroke-dasharray="3 3"/>
+    <path fill="#214868" d="M20 39h112v14H20zM20 90h169v14H20z"/>
+    <path stroke="#bf4b24" stroke-width="2" d="M132 35v22M189 86v22"/>
+    <text x="20" y="30" fill="#254861">修复前</text><text x="138" y="30" fill="#bf4b24">清理</text><text x="20" y="81" fill="#254861">修复后</text>
+    <path stroke="#899fa7" d="M20 119h173l-5-3m5 3-5 3"/></svg>
+      <div class="paper-body">
+        <p class="venue"><span class="venue-full">ICSE 2027 · Software Engineering in Practice (SEIP)</span><span class="venue-short" title="ICSE 2027 · Software Engineering in Practice (SEIP)">ICSE 2027 · SEIP</span> <span class="work-status">已录用</span></p>
         <h4 lang="en">SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services</h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Daniel Tang</p>
-        <p class="venue">ICSE 2027 · Software Engineering in Practice (SEIP) <span class="work-status">已录用</span></p>
-        <p class="result">Python 服务的追踪记录显示操作已经结束，清理代码却还在运行。SpanLife 用独立观测到的操作边界，核对追踪记录究竟在给哪一段工作计时。</p>
-        <details class="explanation"><summary>追踪遗漏了什么？</summary><div>
-          <div><p>调用方停止读取后，异步生成器仍可能在执行清理。在固定版本的 UiPath 追踪装饰器上，我们提前关闭生成器，10 次试验都出现追踪先于清理结束的现象。改为先关闭内层生成器后，10 个案例全部恢复正常，100 次回归运行未发现新失败。</p><p>SpanLife 把排队时间与执行时间分开检查。如果无法独立观测操作边界，就将结果记为无法判定。</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M110 32v157M210 32v157M310 32v157M410 32v157" stroke-dasharray="3 6" opacity=".28"/>
-    <rect class="miss" x="310" y="42" width="100" height="80" rx="5" fill="currentColor" opacity=".13"/>
-    <text x="110" y="23" class="" stroke="none" fill="currentColor">开始</text><text x="275" y="23" class="" stroke="none" fill="currentColor">返回</text><text x="379" y="23" class="" stroke="none" fill="currentColor">关闭</text>
-    <text x="5" y="64" class="" stroke="none" fill="currentColor">操作</text><text x="5" y="112" class="" stroke="none" fill="currentColor">修复前</text><text x="5" y="174" class="" stroke="none" fill="currentColor">修复后</text>
-    <path d="M110 59H410M110 169H410" stroke-width="12" class="good"/>
-    <path d="M110 107H310" stroke-width="12" class="miss"/>
-    <circle cx="110" cy="59" r="7" class="good" stroke-width="3" fill="white"/><circle cx="410" cy="59" r="7" class="good" stroke-width="3" fill="white"/><circle cx="310" cy="107" r="7" class="miss" stroke-width="3" fill="white"/><circle cx="410" cy="169" r="7" class="good" stroke-width="3" fill="white"/>
-    <text x="320" y="91" class="miss" stroke="none" fill="currentColor">清理</text><text x="321" y="110" class="miss" stroke="none" fill="currentColor">遗漏</text>
-    <path d="M110 201H475l-8-5m8 5-8 5" opacity=".45"/></svg>
-        </div></details>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Daniel Tang. SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services. ICSE 2027 · Software Engineering in Practice (SEIP) (accepted)">复制引用</button>
+        <p class="result">在 UiPath 追踪装饰器的 10 次试验中，追踪都早于清理工作结束。改为先关闭内层生成器后，10 次试验中的问题全部消失。</p>
+        <div class="actions">
+          <details class="explanation"><summary>追踪遗漏了什么？</summary><p>调用方停止读取后，异步生成器仍可能在执行清理。SpanLife 用独立观测到的操作边界核对追踪记录。我们在固定版本的装饰器上测试了这项改动，100 次回归运行均未发现新失败。</p><p>SpanLife 把排队时间与执行时间分开检查。如果无法独立观测操作边界，就将结果记为无法判定。</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Daniel Tang. SpanLife: Qualifying Instrumentation Lifetimes in Asynchronous Python Services. ICSE 2027 · Software Engineering in Practice (SEIP) (accepted)" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-credal-ratio">
-      <span class="paper-type"><b>AAAI 2027</b>Main Technical Track</span>
-      <div>
+      <svg class="figure" viewBox="0 0 212 136" role="img" aria-label="有一个证据概率为正的点能达到上界射线的斜率。" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 14v95h166" stroke="#758f9d" stroke-width="1.25"/>
+    <path d="M28 109 112 48 166 59 175 88 101 98Z" stroke="#214868" stroke-width="1.5" fill="#bfd8df" fill-opacity=".62"/>
+    <path d="M28 109 151 20" stroke="#bf4b24" stroke-width="2"/>
+    <circle cx="28" cy="109" r="4" stroke="#214868" fill="white" stroke-width="1.5"/>
+    <circle cx="112" cy="48" r="4.5" fill="#bf4b24"/>
+    <text x="37" y="24" fill="#254861">P(A ∩ E)</text><text x="158" y="128" fill="#254861">P(E)</text><text x="140" y="49" fill="#bf4b24">上界</text></svg>
+      <div class="paper-body">
+        <p class="venue"><span class="venue-full">AAAI 2027 · Main Technical Track</span><span class="venue-short" title="AAAI 2027 · Main Technical Track">AAAI 2027 · Main Track</span> <span class="work-status">已录用</span></p>
         <h4 lang="en">One Extra Coordinate for Exact, Certifiable Credal Ratios</h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
-        <p class="venue">AAAI 2027 · Main Technical Track <span class="work-status">已录用</span></p>
         <p class="result">如果有些模型认为给定证据不可能出现，该如何计算条件概率的精确上界？我们在推断中多保留一个数，即证据出现的概率，就能验证这个上界。</p>
-        <details class="explanation"><summary>多保留一个数为什么有用？</summary><div>
-          <div><p>在可信网络中，多个概率分布可以满足相同约束。只要某个分布给证据赋予零概率，传统标量检验就可能在真实上界以及高于上界的位置都返回零。</p><p>我们在因子消元时一路保留证据概率，分别证明没有允许的模型能超过上界，同时确有一个赋予证据正概率的模型能达到这个上界。</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <text x="30" y="54" class="" stroke="none" fill="currentColor">候选上界</text><text x="294" y="54" class="" stroke="none" fill="currentColor">证据概率</text>
-    <path d="M20 107H470M251 72V145" opacity=".4"/>
-    <text x="42" y="95" class="" stroke="none" fill="currentColor">N + λ(1 − D)</text><text x="346" y="95" class="good" stroke="none" fill="currentColor">D</text>
-    <text x="40" y="136" class="" stroke="none" fill="currentColor">上界成立</text><text x="306" y="136" class="good" stroke="none" fill="currentColor">D > 0</text>
-    <text x="65" y="188" class="" stroke="none" fill="currentColor">无法超越上界，且存在正支持</text></svg>
-        </div></details>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. One Extra Coordinate for Exact, Certifiable Credal Ratios. AAAI 2027 · Main Technical Track (accepted)">复制引用</button>
+        <div class="actions">
+          <details class="explanation"><summary>多保留一个数为什么有用？</summary><p>在可信网络中，多个概率分布可以满足相同约束。只要某个分布给证据赋予零概率，传统标量检验就可能在真实上界以及高于上界的位置都返回零。</p><p>我们在因子消元时一路保留证据概率，分别证明没有允许的模型能超过上界，同时确有一个赋予证据正概率的模型能达到这个上界。</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. One Extra Coordinate for Exact, Certifiable Credal Ratios. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-robust-path">
-      <span class="paper-type"><b>AAAI 2027</b>Main Technical Track</span>
-      <div>
+      <svg class="figure" viewBox="0 0 212 136" role="img" aria-label="在多条可能的路线中验证一条选定的路径。" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#8ba6ae" stroke-width="1.5" d="M19 68 62 25 68 86 105 116 107 58 62 25 145 20 151 93 107 58M105 116 151 93 194 55"/>
+      <path stroke="#bf4b24" stroke-width="3.5" d="M19 68 68 86 107 58 145 20 194 55"/>
+      <circle cx="19" cy="68" r="5" stroke="#214868" stroke-width="2.5" fill="#214868"/><circle cx="62" cy="25" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="68" cy="86" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="107" cy="58" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="105" cy="116" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="145" cy="20" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="151" cy="93" r="5" stroke="#214868" stroke-width="2.5" fill="white"/><circle cx="194" cy="55" r="5" stroke="#214868" stroke-width="2.5" fill="#214868"/>
+      <text x="14" y="52" fill="#254861">s</text><text x="190" y="39" fill="#254861">t</text></svg>
+      <div class="paper-body">
+        <p class="venue"><span class="venue-full">AAAI 2027 · Main Technical Track</span><span class="venue-short" title="AAAI 2027 · Main Technical Track">AAAI 2027 · Main Track</span> <span class="work-status">已录用</span></p>
         <h4 lang="en">Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty</h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
-        <p class="venue">AAAI 2027 · Main Technical Track <span class="work-status">已录用</span></p>
         <p class="result">选定路线后，路况才变得明朗。这条路线最多会比事后看来最快的路线慢多少？我们给出了可高效验证的保证，而判断是否存在满足同一保证的路线是 NP 完全问题。</p>
-        <details class="explanation"><summary>如何验证给定路线？</summary><div>
-          <div><p>当边的成本落在非负区间内时，对一条给定路径，最坏情形下的成本比检验可化为一个确定性最短路不等式。独立检查器用精确算术扫描一遍边记录即可验证证书。</p><p>如果还要选择路线，即便每种情形下的最优成本都为正，判断是否存在满足给定倍数限制的路径仍是 NP 完全问题。</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path opacity=".45" stroke-dasharray="4 6" d="M28 110 119 32 232 96 119 168 119 32 338 45 460 110 359 165 232 96 338 45 359 165 119 168 28 110 232 96 460 110"/>
-    <path class="good" stroke-width="5" d="M28 110 119 168 232 96 338 45 460 110"/>
-    <circle cx="28" cy="110" r="7" class="good" stroke-width="3" fill="white"/><circle cx="119" cy="32" r="7" class="" stroke-width="3" fill="white"/><circle cx="232" cy="96" r="7" class="good" stroke-width="3" fill="white"/><circle cx="119" cy="168" r="7" class="good" stroke-width="3" fill="white"/><circle cx="338" cy="45" r="7" class="good" stroke-width="3" fill="white"/><circle cx="460" cy="110" r="7" class="good" stroke-width="3" fill="white"/><circle cx="359" cy="165" r="7" class="" stroke-width="3" fill="white"/>
-    <text x="10" y="84" class="" stroke="none" fill="currentColor">A</text><text x="462" y="84" class="" stroke="none" fill="currentColor">B</text><text x="176" y="201" class="good" stroke="none" fill="currentColor">给定路径</text></svg>
-        </div></details>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty. AAAI 2027 · Main Technical Track (accepted)">复制引用</button>
+        <div class="actions">
+          <details class="explanation"><summary>如何验证给定路线？</summary><p>当边的成本落在非负区间内时，对一条给定路径，最坏情形下的成本比检验可化为一个确定性最短路不等式。独立检查器用精确算术扫描一遍边记录即可验证证书。</p><p>如果还要选择路线，即便每种情形下的最优成本都为正，判断是否存在满足给定倍数限制的路径仍是 NP 完全问题。</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Certifying a Chosen Path Is Easier Than Choosing One: Exact Robust Guarantees under Structured Cost Uncertainty. AAAI 2027 · Main Technical Track (accepted)" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-eacl-code-before-curriculum">
-      <span class="paper-type"><b>EACL 2027</b>Findings</span>
-      <div>
+      <svg class="figure" viewBox="0 0 212 136" role="img" aria-label="目标语言和更大的语言都包含相同的正例。" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="106" cy="68" rx="91" ry="54" stroke="#214868" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <ellipse cx="78" cy="68" rx="47" ry="35" fill="#bfd8df" fill-opacity=".6" stroke="#214868" stroke-width="1.5"/>
+    <text x="48" y="63" fill="#254861">a   ab   abb</text><text x="58" y="84" fill="#254861">abbb</text><text x="144" y="63" fill="#bf4b24">ba</text><text x="142" y="84" fill="#bf4b24">bba</text>
+    <text x="83" y="29" fill="#254861">L</text><text x="143" y="39" fill="#254861">L′</text></svg>
+      <div class="paper-body">
+        <p class="venue"><span class="venue-full">EACL 2027 Findings</span><span class="venue-short" title="EACL 2027 Findings">EACL 2027 Findings</span> <span class="work-status">已录用</span></p>
         <h4 lang="en">Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory</h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
-        <p class="venue">EACL 2027 Findings <span class="work-status">已录用</span></p>
         <p class="result">只看合乎语法的句子，学习者无法通过反例排除接受过多句子的语法。我们证明，语法的编码方式决定了学习者能否最终识别正确的语言。</p>
-        <details class="explanation"><summary>例句不变，为什么结果会变？</summary><div>
-          <div><p>学习者选择能解释所有已知正例的最短描述。它能从任意完整的正例序列中识别目标语言，当且仅当编码对目标语言的偏好高于它的每个真超集。</p><p>对固定阶的严格局部语言，即使例句完全相同，把允许模式清单换成禁止模式清单也可能逆转结果。如果只记住最近一段样本，相关模式在窗口内反复出现的频率也会影响识别。</p></div><svg class="diagram" viewBox="0 0 500 213" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="244" cy="107" rx="225" ry="98" stroke-dasharray="5 5"/>
-    <ellipse cx="155" cy="107" rx="115" ry="69" fill="#146f7615" class="good"/>
-    <text x="78" y="95" class="good" stroke="none" fill="currentColor">目标语言</text><text x="95" y="124" class="good" stroke="none" fill="currentColor">a   ab   abb</text>
-    <text x="289" y="104" class="" stroke="none" fill="currentColor">额外接受</text><text x="314" y="131" class="" stroke="none" fill="currentColor">ba   bba</text>
-    <text x="166" y="192" class="" stroke="none" fill="currentColor">更大的语言</text></svg>
-        </div></details>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory. EACL 2027 Findings (accepted)">复制引用</button>
+        <div class="actions">
+          <details class="explanation"><summary>例句不变，为什么结果会变？</summary><p>学习者选择能解释所有已知正例的最短描述。它能从任意完整的正例序列中识别目标语言，当且仅当编码对目标语言的偏好高于它的每个真超集。</p><p>对固定阶的严格局部语言，即使例句完全相同，把允许模式清单换成禁止模式清单也可能逆转结果。如果只记住最近一段样本，相关模式在窗口内反复出现的频率也会影响识别。</p></details>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. Support-MDL Grammar Learning: Codeability, Representation, and Fixed-Window Memory. EACL 2027 Findings (accepted)" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li></ol>
       </section>
+      <p class="contribution-key">† 同等贡献（共同第一作者）</p>
       <section class="work-group" id="published" aria-labelledby="published-heading">
         <div class="work-head"><h3 id="published-heading">已发表成果</h3></div>
         <ol class="papers">
     <li class="paper" id="work-watermark">
-      <span class="paper-type">IVR</span>
-      <div>
+      <div class="paper-type"><b>FSE Companion 2026</b>IVR</div>
+      <div class="paper-body">
+        <p class="venue">Ideas, Visions and Reflections · pp. 1187–1191</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3805553">The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Kisub Kim, Xunzhu Tang</p>
-        <p class="venue">FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang. The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191. https://doi.org/10.1145/3803437.3805553">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3805553">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Kisub Kim, Xunzhu Tang. The Watermark Paradox: How Provenance Verification Paves the Road to Camouflaged Backdoors. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1187–1191. https://doi.org/10.1145/3803437.3805553" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-spectra">
-      <span class="paper-type">海报</span>
-      <div>
+      <div class="paper-type"><b>FSE Companion 2026</b>海报</div>
+      <div class="paper-body">
+        <p class="venue">pp. 1402–1403</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3807384">SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang</p>
-        <p class="venue">FSE Companion 2026 · pp. 1402–1403</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference. FSE Companion 2026 · pp. 1402–1403. https://doi.org/10.1145/3803437.3807384">复制引用</button>
         <p class="work-note">用抽象解释从智能合约代码中推断行为规约。</p>
-        <ul class="resource-links"><li><a href="https://www.ndss-symposium.org/wp-content/uploads/ndss26-poster-21.pdf">早期 NDSS 2026 海报（PDF）</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3807384">DOI ↗</a></li><li><a href="https://www.ndss-symposium.org/wp-content/uploads/ndss26-poster-21.pdf">早期 NDSS 2026 海报（PDF）</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. SPECTRA: Specification-Oriented Static Analysis for Smart Contract Security and Behavioral Contract Inference. FSE Companion 2026 · pp. 1402–1403. https://doi.org/10.1145/3803437.3807384" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-constantguard">
-      <span class="paper-type">海报</span>
-      <div>
+      <div class="paper-type"><b>FSE Companion 2026</b>海报</div>
+      <div class="paper-body">
+        <p class="venue">pp. 1396–1397</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3806671">ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang</p>
-        <p class="venue">FSE Companion 2026 · pp. 1396–1397</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang. ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code. FSE Companion 2026 · pp. 1396–1397. https://doi.org/10.1145/3803437.3806671">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3806671">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Tianfeng Liang, Md Maruf Hasan, Xunzhu Tang. ConstantGuard: Lattice-Based Taint Analysis for Timing Side-Channel Risk Detection in C Code. FSE Companion 2026 · pp. 1396–1397. https://doi.org/10.1145/3803437.3806671" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-wasmcert">
-      <span class="paper-type">海报</span>
-      <div>
+      <div class="paper-type"><b>FSE Companion 2026</b>海报</div>
+      <div class="paper-body">
+        <p class="venue">pp. 1398–1399</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3807382">WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang</p>
-        <p class="venue">FSE Companion 2026 · pp. 1398–1399</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly. FSE Companion 2026 · pp. 1398–1399. https://doi.org/10.1145/3803437.3807382">复制引用</button>
-        <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/WasmCert">代码与数据</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3807382">DOI ↗</a></li><li><a href="https://github.com/Haoyi-Zhang/WasmCert">代码与数据</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Tianfeng Liang, Huaijin Ran, Md Maruf Hasan, Xunzhu Tang. WasmCert: A Reproducible Hybrid Security Analysis Prototype for WebAssembly. FSE Companion 2026 · pp. 1398–1399. https://doi.org/10.1145/3803437.3807382" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-sentryline">
-      <span class="paper-type">海报</span>
-      <div>
+      <div class="paper-type"><b>SPLASH Companion 2026</b>海报</div>
+      <div class="paper-body">
+        <p class="venue">Joint SPLASH/ISSTA Posters · pp. 241–243</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3837729.3839591">SentryLine: Reviewable Capability Traces for CPython Plugin Hosts</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran</p>
-        <p class="venue">SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. SentryLine: Reviewable Capability Traces for CPython Plugin Hosts. SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243. https://doi.org/10.1145/3837729.3839591">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3837729.3839591">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran. SentryLine: Reviewable Capability Traces for CPython Plugin Hosts. SPLASH Companion 2026 · Joint SPLASH/ISSTA Posters · pp. 241–243. https://doi.org/10.1145/3837729.3839591" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-patch">
-      <span class="paper-type">IVR</span>
-      <div>
+      <div class="paper-type"><b>FSE Companion 2026</b>IVR</div>
+      <div class="paper-body">
+        <p class="venue">Ideas, Visions and Reflections · pp. 1182–1186</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3803437.3805552">Who Wrote This Patch? Toward Accountable Automated Program Repair</a></h4>
         <p class="authors">Huaijin Ran<sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, Kisub Kim, Xunzhu Tang</p>
-        <p class="venue">FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186</p>
-        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang. Who Wrote This Patch? Toward Accountable Automated Program Repair. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186. https://doi.org/10.1145/3803437.3805552">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3803437.3805552">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Kisub Kim, Xunzhu Tang. Who Wrote This Patch? Toward Accountable Automated Program Repair. FSE Companion 2026 · Ideas, Visions and Reflections · pp. 1182–1186. https://doi.org/10.1145/3803437.3805552" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-eggesture">
-      <span class="paper-type">会议论文</span>
-      <div>
+      <div class="paper-type"><b>ACM Multimedia 2024</b>会议论文</div>
+      <div class="paper-body">
+        <p class="venue">pp. 6113–6122</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3664647.3681392">EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation</a></h4>
         <p class="authors">Yiyong Xiao<sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, Kai Shu<sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao</p>
-        <p class="venue">ACM Multimedia 2024 · pp. 6113–6122</p>
-        <button class="cite" hidden data-cite="Yiyong Xiao, Kai Shu, Haoyi Zhang, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao. EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation. ACM Multimedia 2024 · pp. 6113–6122. https://doi.org/10.1145/3664647.3681392">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3664647.3681392">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Yiyong Xiao, Kai Shu, Haoyi Zhang, Baohua Yin, Wai Seng Cheang, Haoyang Wang, Jiechao Gao. EGGesture: Entropy-Guided Vector Quantized Variational AutoEncoder for Co-Speech Gesture Generation. ACM Multimedia 2024 · pp. 6113–6122. https://doi.org/10.1145/3664647.3681392" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-msesta">
-      <span class="paper-type">期刊论文</span>
-      <div>
+      <div class="paper-type"><b>Neural Networks 205 (2027), Part A</b>期刊论文</div>
+      <div class="paper-body">
+        <p class="venue">article 109361</p>
         <h4 lang="en"><a href="https://doi.org/10.1016/j.neunet.2026.109361">MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong></p>
-        <p class="venue">Neural Networks 205 (2027), Part A · article 109361</p>
-        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction. Neural Networks 205 (2027), Part A · article 109361. https://doi.org/10.1016/j.neunet.2026.109361">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1016/j.neunet.2026.109361">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. MSESTA: Multi-scale evolving spatial-temporal attention for long-term traffic prediction. Neural Networks 205 (2027), Part A · article 109361. https://doi.org/10.1016/j.neunet.2026.109361" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-android-icse">
-      <span class="paper-type">海报</span>
-      <div>
+      <div class="paper-type"><b>ICSE Companion 2026</b>海报</div>
+      <div class="paper-body">
+        <p class="venue">pp. 417–418</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3774748.3795659">Exploring Large Language Models for Compliance Violation Detection in Android Apps</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong>, Xunzhu Tang</p>
-        <p class="venue">ICSE Companion 2026 · pp. 417–418</p>
-        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. Exploring Large Language Models for Compliance Violation Detection in Android Apps. ICSE Companion 2026 · pp. 417–418. https://doi.org/10.1145/3774748.3795659">复制引用</button>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3774748.3795659">DOI ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. Exploring Large Language Models for Compliance Violation Detection in Android Apps. ICSE Companion 2026 · pp. 417–418. https://doi.org/10.1145/3774748.3795659" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-racecert">
-      <span class="paper-type">演示</span>
-      <div>
+      <div class="paper-type"><b>ACM MobiCom 2026</b>演示</div>
+      <div class="paper-body">
+        <p class="venue">pp. 1843–1845</p>
         <h4 lang="en"><a href="https://doi.org/10.1145/3795866.3848465">Demo: RaceCert: Exact Certificates for Two-Path Races</a></h4>
         <p class="authors">Huaijin Ran, <strong>Haoyi Zhang</strong></p>
-        <p class="venue">ACM MobiCom 2026 · pp. 1843–1845</p>
-        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. Demo: RaceCert: Exact Certificates for Two-Path Races. ACM MobiCom 2026 · pp. 1843–1845. https://doi.org/10.1145/3795866.3848465">复制引用</button>
         <p class="work-note">研究原型，用于为双路径竞速计算精确证书。</p>
-        <ul class="resource-links"><li><a href="https://www.sigmobile.org/mobicom/2026/accepted_demos.html">MobiCom 官方演示名单</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://doi.org/10.1145/3795866.3848465">DOI ↗</a></li><li><a href="https://www.sigmobile.org/mobicom/2026/accepted_demos.html">MobiCom 官方演示名单</a></li></ul>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang. Demo: RaceCert: Exact Certificates for Two-Path Races. ACM MobiCom 2026 · pp. 1843–1845. https://doi.org/10.1145/3795866.3848465" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li></ol>
       </section>
       <section class="work-group" id="preprints" aria-labelledby="preprints-heading">
-        <div class="work-head"><h3 id="preprints-heading">公开稿件</h3><p>以下是作者公开的预印本和稿件，与正式发表记录分开列示。</p></div>
+        <div class="work-head"><h3 id="preprints-heading">公开稿件</h3></div>
         <ol class="papers">
     <li class="paper" id="work-gdpr-bench">
-      <span class="paper-type">预印本</span>
-      <div>
+      <div class="paper-type"><b>arXiv:2511.00619</b>预印本</div>
+      <div class="paper-body">
+        <p class="venue">2025 <span class="work-status">返修中</span></p>
         <h4 lang="en"><a href="https://arxiv.org/abs/2511.00619">GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android</a></h4>
         <p class="authors">Huaijin Ran<sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, <strong>Haoyi Zhang</strong><sup class="contribution-mark" aria-label="同等贡献（共同第一作者）">†</sup>, Xunzhu Tang</p>
-        <p class="venue">arXiv:2511.00619 · 2025 <span class="work-status">返修中</span></p>
-        <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android. arXiv:2511.00619 · 2025. https://arxiv.org/abs/2511.00619">复制引用</button>
         <p class="work-note">我们在 15 个 Android 仓库中评测了 11 种方法，覆盖 23 条 GDPR 条款和 1,951 处标注违规。文件定位以 ReAct 最佳，行定位以 Qwen2.5-72B 最佳，条款分类则是 Claude Sonnet 4.5 的宏平均 F1 最高。</p>
-        <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/GDPR-Bench-Android">代码与数据</a></li><li><a href="#talks">相关报告</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://arxiv.org/abs/2511.00619">arXiv ↗</a></li><li><a href="https://github.com/Haoyi-Zhang/GDPR-Bench-Android">代码与数据</a></li><li><a href="#talks">相关报告</a></li></ul>
+          <button class="cite" hidden data-cite="Huaijin Ran, Haoyi Zhang, Xunzhu Tang. GDPR-Bench-Android: A Benchmark for Evaluating Automated GDPR Compliance Detection in Android. arXiv:2511.00619 · 2025. https://arxiv.org/abs/2511.00619" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-android-compliance">
-      <span class="paper-type">预印本</span>
-      <div>
+      <div class="paper-type"><b>arXiv:2511.00624</b>预印本</div>
+      <div class="paper-body">
+        <p class="venue">2025</p>
         <h4 lang="en"><a href="https://arxiv.org/abs/2511.00624">Can Large Language Models Detect Real-World Android Software Compliance Violations?</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Xunzhu Tang</p>
-        <p class="venue">arXiv:2511.00624 · 2025</p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Can Large Language Models Detect Real-World Android Software Compliance Violations? arXiv:2511.00624 · 2025. https://arxiv.org/abs/2511.00624">复制引用</button>
         <p class="work-note">我们评测了六个语言模型识别 Android 软件合规问题的能力，涵盖巴西 LGPD、新加坡 PDPA 和加拿大 PIPEDA。CompliBench 提供数据准备脚本和分任务结果。</p>
-        <ul class="resource-links"><li><a href="https://github.com/Haoyi-Zhang/CompliBench/commit/21cad6c41586eb1a02f642c79df0791841631fbd">代码与数据</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://arxiv.org/abs/2511.00624">arXiv ↗</a></li><li><a href="https://github.com/Haoyi-Zhang/CompliBench/commit/21cad6c41586eb1a02f642c79df0791841631fbd">代码与数据</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Can Large Language Models Detect Real-World Android Software Compliance Violations? arXiv:2511.00624 · 2025. https://arxiv.org/abs/2511.00624" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li>
     <li class="paper" id="work-agents-slr">
-      <span class="paper-type">公开稿件</span>
-      <div>
+      <div class="paper-type"><b>ResearchGate</b>公开稿件</div>
+      <div class="paper-body">
+        <p class="venue">2025 <span class="work-status">返修中</span></p>
         <h4 lang="en"><a href="https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">Intelligent Agents for Software Engineering: A Systematic Literature Review</a></h4>
         <p class="authors"><strong>Haoyi Zhang</strong>, Huaijin Ran, Xunzhu Tang</p>
-        <p class="venue">ResearchGate · 2025 <span class="work-status">返修中</span></p>
-        <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Intelligent Agents for Software Engineering: A Systematic Literature Review. ResearchGate · 2025. https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">复制引用</button>
         <p class="work-note">我们梳理了 2023 年 4 月至 2025 年 7 月的 215 项研究，发现只有少数研究评估了涉及整个代码仓库的修改。研究清单已公开。</p>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review">ResearchGate ↗</a></li></ul>
+          <button class="cite" hidden data-cite="Haoyi Zhang, Huaijin Ran, Xunzhu Tang. Intelligent Agents for Software Engineering: A Systematic Literature Review. ResearchGate · 2025. https://www.researchgate.net/publication/397609631_Intelligent_Agents_for_Software_Engineering_A_Systematic_Literature_Review" aria-live="polite">复制引用</button>
+        </div>
       </div>
     </li></ol>
       </section>
+      <button hidden class="show-all">查看全部研究成果 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
     </section>
-    <section class="wrap topics">
+    <section class="wrap section topics" id="research">
       <h2>研究方向</h2>
       <div><div><h3>软件工程</h3><p>自动修复、回归测试与发布验证</p></div><div><h3>代码与语言智能</h3><p>代码生成、编程智能体、评测与语法学习</p></div><div><h3>安全与隐私</h3><p>代码溯源、访问控制与合规测试</p></div><div><h3>系统与体系结构</h3><p>API 兼容、崩溃恢复与缓存隔离</p></div><div><h3>程序语言</h3><p>程序语义、静态分析与可验证证书</p></div><div><h3>优化与统计</h3><p>鲁棒优化、不确定性量化与统计审计</p></div></div>
     </section>
@@ -390,13 +383,15 @@
         <div class="work-head"><h3 id="src-heading">学生研究竞赛（SRC）</h3></div>
         <ol class="papers">
     <li class="paper" id="work-waymasks">
-      <span class="paper-type">SRC</span>
-      <div>
+      <div class="paper-type"><b>IEEE/ACM MICRO 2026</b>SRC</div>
+      <div class="paper-body">
+        <p class="venue">ACM Student Research Competition <span class="work-status">本科生海报已录用</span></p>
         <h4 lang="en">Way Masks Are Not Isolation: Certifying and Repairing Cache Replacement State</h4>
         <p class="authors"><strong>Haoyi Zhang</strong></p>
-        <p class="venue">IEEE/ACM MICRO 2026 · ACM Student Research Competition <span class="work-status">本科生海报已录用</span></p>
         <p class="work-note">研究为什么仅用缓存路掩码无法隔离替换状态，以及如何验证并修复这种状态。</p>
-        <ul class="resource-links"><li><a href="https://www.microarch.org/micro59/submit/src.php">竞赛官网</a></li></ul>
+        <div class="actions">
+          <ul class="resource-links"><li><a href="https://www.microarch.org/micro59/submit/src.php">竞赛官网</a></li></ul>
+        </div>
       </div>
     </li></ol>
       </section>
